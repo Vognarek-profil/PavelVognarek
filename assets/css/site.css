@@ -22,6 +22,7 @@
   --modra:#86A2FF;
   --data:#8DB0FF;
   --signal:#F2B33D;
+  --zvyrazneni:rgba(242,179,61,.06);
   --na-signalu:#14213B;
   --ok:#3DB37E;
   --chyba:#FF8A80;
@@ -135,6 +136,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .drobne{font-size:.875rem;color:var(--na-noci-2);margin-top:.8rem}
 .vizual{position:relative;max-width:470px;width:100%;justify-self:center}
 .portret{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:750/800;background:var(--noc-2)}
+.portret picture{display:contents}
 .portret img{width:100%;height:100%;object-fit:cover}
 .portret::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(18,38,77,.85),rgba(18,38,77,0))}
 .karta{position:absolute;background:var(--bila);color:#14213B;border-radius:14px;padding:.8rem .9rem;
@@ -144,7 +146,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .karta .velke{font-size:1.6rem;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin-top:.25rem}
 .karta .velke.mensi{font-size:1.35rem}
 .karta .pod{font-size:.8125rem;margin-top:.15rem}
-.karta .pod b{color:#1F8A5B;font-weight:600}
+.karta .pod b{color:#177A4F;font-weight:600}
 .pill-mala{font-size:.68rem;font-weight:600;padding:.05rem .45rem;border-radius:999px;background:var(--signal);color:var(--na-signalu);white-space:nowrap}
 .pill-mala.ok{background:#E3F5EC;color:#1F6B47}
 .mini{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:.55rem;transform-origin:bottom}
@@ -355,3 +357,32 @@ footer a{color:var(--na-noci)}
 .logo-ctverec{fill:var(--logo-ctverec)}
 .logo-pismo{fill:var(--bila);font-family:var(--f-logo);font-weight:900}
 .logo-lista{fill:var(--signal)}
+
+/* ── ČÍM SE LIŠÍ MOJE SPRÁVA PPC (od 28. 11. 2026) ───────────────────────── */
+.srovnani-obal{margin-top:1.75rem}
+.srovnani{width:100%;border-collapse:collapse;font-size:.98rem}
+.srovnani thead th{font-size:.85rem;font-weight:600;color:var(--text-2);text-align:left;padding:.5rem .9rem}
+.srovnani tbody th{font-weight:620;text-align:left;vertical-align:top}
+.srovnani td{vertical-align:top}
+.srovnani td:first-of-type{color:var(--text-2)}
+.srovnani td:last-of-type{color:var(--text)}
+.ferove{margin-top:1.25rem;max-width:72ch;color:var(--text-2)}
+.ferove b{color:var(--text);font-weight:600}
+@media (max-width:759px){
+  .srovnani thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .srovnani,.srovnani tbody,.srovnani tr,.srovnani th,.srovnani td{display:block}
+  .srovnani tr{padding:.9rem 0;border-top:1px solid var(--cara)}
+  .srovnani tr:last-child{border-bottom:1px solid var(--cara)}
+  .srovnani tbody th{font-size:1.02rem;margin-bottom:.45rem}
+  .srovnani td{padding:.1rem 0 .35rem}
+  .srovnani td::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:600;color:var(--text-2);margin-bottom:.05rem}
+  .srovnani td:last-of-type::before{color:var(--signal)}
+}
+@media (min-width:760px){
+  .srovnani tbody th,.srovnani td{padding:.85rem .9rem;border-top:1px solid var(--cara)}
+  .srovnani tbody tr:last-child th,.srovnani tbody tr:last-child td{border-bottom:1px solid var(--cara)}
+  .srovnani tbody th{width:22%;padding-left:0}
+  .srovnani td{width:39%}
+  .srovnani thead th:last-child{color:var(--signal)}
+  .srovnani td:last-of-type{background:var(--zvyrazneni)}
+}

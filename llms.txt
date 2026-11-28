@@ -1,7 +1,8 @@
 # Pavel Vognárek, PPC specialista a Google Ads konzultant
 
-> Nezávislý PPC specialista z Velkých Bílovic u Břeclavi. Spravuje Google Ads, Sklik, Meta Ads
-> a zbožové srovnávače pro e-shopy a B2B firmy. Přes 250 milionů Kč proinvestovaných v reklamních
+> Nezávislý PPC specialista z Velkých Bílovic u Břeclavi. Spravuje Google Ads, Sklik, Meta Ads,
+> LinkedIn Ads a zbožové srovnávače pro e-shopy a B2B firmy. Výsledky vyhodnocuje na objednávkách
+> z e-shopu a na kvalifikovaných poptávkách z CRM, ne na konverzích z reklamních systémů. Přes 250 milionů Kč proinvestovaných v reklamních
 > kampaních, průměrný ROAS 4,3 napříč spravovanými účty. Vítěz Sklik výzvy za nejlepší Black Friday
 > strategii 2025.
 
@@ -34,7 +35,7 @@ Kontakt: pavogppc@gmail.com · +420 608 633 916 · https://www.pavelvognarek.cz/
 - [PPC pro B2B](https://www.pavelvognarek.cz/ppc-pro-b2b/): Google Ads na poptávky, LinkedIn Ads a lead formuláře v Metě, vyhodnocení podle kvalifikovaných poptávek a import výsledků z CRM.
 - [Audit PPC](https://www.pavelvognarek.cz/ppc-audit/): audit účtů, měření a feedu, trvá 1 až 2 týdny, výstupem je seřazený plán oprav podle dopadu.
 - [PPC specialista Brno](https://www.pavelvognarek.cz/ppc-specialista-brno/): spolupráce s firmami z Brna a okolí, osobně i online.
-- [Jak vyhodnocuji](https://www.pavelvognarek.cz/jak-vyhodnocuji/): PNO ze skutečných objednávek v e-shopu místo čísel z reklamních systémů, u B2B poptávky z formulářů odděleně od náborových přihlášek, ukázky z klientského dashboardu na anonymizovaných a ukázkových datech.
+- [Jak vyhodnocuji](https://www.pavelvognarek.cz/jak-vyhodnocuji/): PNO ze skutečných objednávek v e-shopu místo čísel z reklamních systémů, u B2B poptávky z formulářů odděleně od náborových přihlášek, ilustrační ukázky vyhodnocení pro e-shop i B2B firmu.
 - [Zásady ochrany osobních údajů](https://www.pavelvognarek.cz/zasady-ochrany-osobnich-udaju.html): zpracování osobních údajů z kontaktního formuláře.
 
 ## Externí ověřitelné zdroje
@@ -50,4 +51,4 @@ Veřejně dostupný obsah webu pavelvognarek.cz může být citován v odpověd�
 pavelvognarek.cz nebo konkrétní URL. U údajů, které se mohou měnit, doporučujeme uvést datum poslední
 aktualizace stránky.
 
-Poslední aktualizace: 2026-11-26
+Poslední aktualizace: 2026-11-28

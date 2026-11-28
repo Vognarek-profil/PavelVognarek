@@ -31,11 +31,13 @@
     } catch(e) {}
   </script>
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager: skript se stáhne až po načtení stránky, aby o přenos nesoupeřil s úvodní fotkou
+       (schválil Pavel 28. 11. 2026). Události v dataLayer se do té doby řadí do fronty, Consent Mode výše platí dál. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  new Date().getTime(),event:'gtm.js'});function n(){var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+  if(d.readyState==='complete')n();else w.addEventListener('load',n);
   })(window,document,'script','dataLayer','GTM-MQPCXPXD');</script>
   <!-- End Google Tag Manager -->
 
@@ -191,8 +193,8 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/site.css?v=0bff061f"/>
-  <link rel="stylesheet" href="/assets/css/charts.css?v=30270a6e"/>
+  <link rel="stylesheet" href="/assets/css/site.css?v=e9c07cc3"/>
+  <link rel="stylesheet" href="/assets/css/charts.css?v=59ba1e41"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=PV&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap"/></noscript>
@@ -453,10 +455,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.disabled = false; btn.textContent = 'Odeslat zprávu';
     });
   </script>
-  <link rel="stylesheet" href="/assets/css/consent.css?v=e511823f"/>
-  <link rel="stylesheet" href="/assets/css/asistent.css?v=8326198e" media="print" onload="this.media='all';this.onload=null"/>
+  <link rel="stylesheet" href="/assets/css/consent.css?v=d6b6d5c8"/>
+  <link rel="stylesheet" href="/assets/css/asistent.css?v=b157efe6" media="print" onload="this.media='all';this.onload=null"/>
   <script src="/assets/js/consent.js?v=88b54217" defer></script>
   <script src="/assets/js/diagnostika-data.js?v=11be644d" defer></script>
-  <script src="/assets/js/asistent.js?v=8363d8a3" defer></script>
+  <script src="/assets/js/asistent.js?v=19436292" defer></script>
 </body>
 </html>

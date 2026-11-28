@@ -49,7 +49,7 @@
   },
   {
     "q": "Proč mi klesá ROAS?",
-    "a": "Nejčastější příčiny jsou vyšší konkurence v aukcích, saturace publika, oslabený brand nebo změny v trackingu po iOS aktualizacích. Každý případ je jiný, proto začínám auditem dat a kampaní."
+    "a": "Nejdřív ověřuji, jestli ROAS klesá doopravdy, nebo jen v reklamním systému. Porovnám ho s objednávkami v e-shopu. Když e-shop prodává stejně a klesá jen číslo v Google Ads nebo v Metě, je chyba v měření, třeba po změně souhlasu s cookies nebo v nastavení konverzí. Když klesá i skutečné PNO, hledám příčinu v tomto pořadí: dražší aukce a nová konkurence, vyčerpaná publika a kreativa v Metě, produkty mimo sklad nebo s horší cenou ve feedu a slabší poptávka po značce. Každá příčina má jinou opravu, proto začínám daty, ne zvýšením rozpočtu."
   },
   {
     "q": "Jak poznám, že mi PPC agentura nefunguje?",
@@ -57,11 +57,11 @@
   },
   {
     "q": "Jak poznám dobrou agenturu nebo konzultanta?",
-    "a": "Dobrý konzultant se ptá na váš business, navrhuje proaktivní změny, jasně vysvětluje data a není jen vykonavatelem. Pokud dostáváte jen reporty bez insightů a iniciativy, je na čase něco změnit."
+    "a": "Podle toho, na co se ptá a co vám ukazuje. Dobrý specialista se na první schůzce ptá na marži, hodnotu zákazníka a na to, kolik objednávek nebo poptávek opravdu přišlo, ne jen na rozpočet. Výsledky ukazuje na datech z e-shopu nebo z CRM, ne jen na konverzích z reklamních systémů. Přístup do účtů nechává vám a u každé změny umí říct, proč ji udělal a co přinesla. A řekne i to, kdy by vám líp posloužil někdo jiný."
   },
   {
     "q": "Kolik mám investovat do marketingu?",
-    "a": "Neexistuje univerzální číslo. Záleží na vaší marži, životní hodnotě zákazníka (LTV) a fázi firmy. Spočítáme to společně na základě reálných dat vašeho businessu."
+    "a": "Rozpočet počítám odzadu od marže. Když víte, kolik vám z objednávky zbude po nákladech na zboží, dopravě a vratkách, víte i to, kolik můžete zaplatit za jednu objednávku a jaké PNO je pro vás ještě ziskové. Z toho a z počtu objednávek, které chcete získat, vychází rozpočet. U B2B místo objednávky počítám s hodnotou zakázky a s podílem poptávek, ze kterých zakázka opravdu vznikne. Konkrétní číslo spočítáme na konzultaci z vašich dat."
   },
   {
     "q": "Pracujete i s klienty z Břeclavi a okolí?",

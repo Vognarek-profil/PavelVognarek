@@ -31,11 +31,13 @@
     } catch(e) {}
   </script>
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager: skript se stáhne až po načtení stránky, aby o přenos nesoupeřil s úvodní fotkou
+       (schválil Pavel 28. 11. 2026). Události v dataLayer se do té doby řadí do fronty, Consent Mode výše platí dál. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  new Date().getTime(),event:'gtm.js'});function n(){var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+  if(d.readyState==='complete')n();else w.addEventListener('load',n);
   })(window,document,'script','dataLayer','GTM-MQPCXPXD');</script>
   <!-- End Google Tag Manager -->
 
@@ -92,7 +94,7 @@
           "@id": "https://www.pavelvognarek.cz/ppc-specialista-brno/#service"
         },
         "inLanguage": "cs-CZ",
-        "dateModified": "2026-11-26",
+        "dateModified": "2026-11-28",
         "breadcrumb": {
           "@id": "https://www.pavelvognarek.cz/ppc-specialista-brno/#breadcrumb"
         }
@@ -187,7 +189,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/site.css?v=0bff061f"/>
+  <link rel="stylesheet" href="/assets/css/site.css?v=e9c07cc3"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=PV&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap"/></noscript>
@@ -236,7 +238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/">Úvod</a><span>›</span>PPC specialista Brno
       </nav>
       <h1>PPC specialista pro Brno<br><span>a okolí</span></h1>
-      <p class="lead">Praxi jsem sbíral v brněnských agenturách, jako Team Leader PPC v In Creative a jako konzultant v ROIMARK, a dnes spolupracuji s firmami z Brna napřímo. Spravuji Google Ads, Sklik, Meta Ads a zbožové srovnávače. Osobní schůzka v Brně není problém, ale spolupráci vedu z větší části online.</p>
+      <p class="lead">Praxi jsem sbíral v brněnských agenturách, jako Team Leader PPC v In Creative a jako konzultant v ROIMARK, a dnes spolupracuji s firmami z Brna napřímo. Spravuji PPC reklamu pro brněnské firmy: Google Ads, Sklik, Meta Ads a zbožové srovnávače. Osobní schůzka v Brně není problém, ale spolupráci vedu z větší části online.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="#kontakt">Domluvit konzultaci zdarma</a>
         <a class="btn btn-ghost" href="#kontakt" data-asistent="stranka">Zjistit, s čím vám pomůžu</a>
@@ -383,7 +385,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/ppc-specialista-brno/">PPC Brno</a>
       <a href="/jak-vyhodnocuji/">Vyhodnocení</a>
       </div>
-      <p>Aktualizováno <time datetime="2026-11-26">26. 11. 2026</time></p>
+      <p>Aktualizováno <time datetime="2026-11-28">28. 11. 2026</time></p>
       <p>&copy; 2026 Pavel Vognárek, PPC specialista a konzultant, Zárybnická 457, 691 02 Velké Bílovice, IČO 76591867</p>
       <p><a href="/zasady-ochrany-osobnich-udaju.html">Zásady ochrany osobních údajů</a> &nbsp; <a href="#" data-cookie-settings>Nastavení cookies</a></p>
     </div>
@@ -431,10 +433,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.disabled = false; btn.textContent = 'Odeslat zprávu';
     });
   </script>
-  <link rel="stylesheet" href="/assets/css/consent.css?v=e511823f"/>
-  <link rel="stylesheet" href="/assets/css/asistent.css?v=8326198e" media="print" onload="this.media='all';this.onload=null"/>
+  <link rel="stylesheet" href="/assets/css/consent.css?v=d6b6d5c8"/>
+  <link rel="stylesheet" href="/assets/css/asistent.css?v=b157efe6" media="print" onload="this.media='all';this.onload=null"/>
   <script src="/assets/js/consent.js?v=88b54217" defer></script>
   <script src="/assets/js/diagnostika-data.js?v=11be644d" defer></script>
-  <script src="/assets/js/asistent.js?v=8363d8a3" defer></script>
+  <script src="/assets/js/asistent.js?v=19436292" defer></script>
 </body>
 </html>

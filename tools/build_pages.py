@@ -139,11 +139,13 @@ CONSENT_GTM = """  <!-- Google Consent Mode v2 (MUST be before GTM) -->
     } catch(e) {}
   </script>
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager: skript se stáhne až po načtení stránky, aby o přenos nesoupeřil s úvodní fotkou
+       (schválil Pavel 28. 11. 2026). Události v dataLayer se do té doby řadí do fronty, Consent Mode výše platí dál. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  new Date().getTime(),event:'gtm.js'});function n(){var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+  if(d.readyState==='complete')n();else w.addEventListener('load',n);
   })(window,document,'script','dataLayer','GTM-MQPCXPXD');</script>
   <!-- End Google Tag Manager -->"""
 

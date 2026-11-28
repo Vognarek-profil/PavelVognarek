@@ -386,13 +386,15 @@
     if (opener && opener.focus) opener.focus();
   }
 
-  // ── plovoucí tlačítko: ne přes cookie lištu, ne při otevřeném okně ────────
+  // ── plovoucí tlačítko: ne přes cookie lištu, ne při otevřeném okně a na homepage
+  //    až pod úvodem (v úvodu je stejná akce jako tlačítko, Pavel 28. 11. 2026) ─────
+  var vUvodu = false;
   function ukazLauncher() {
     if (!launcher) return;
     var lista = document.getElementById('cookieBanner');
     var listaVidet = lista && !lista.classList.contains('hidden');
     var otevreno = ui && !ui.root.hidden;
-    launcher.hidden = !!(listaVidet || otevreno);
+    launcher.hidden = !!(listaVidet || otevreno || vUvodu);
   }
 
   function init() {
@@ -412,6 +414,14 @@
     var lista = document.getElementById('cookieBanner');
     if (lista && window.MutationObserver) {
       new MutationObserver(ukazLauncher).observe(lista, { attributes: true, attributeFilter: ['class'] });
+    }
+    var uvod = document.querySelector('.uvod');
+    if (uvod && window.IntersectionObserver) {
+      vUvodu = true;
+      new IntersectionObserver(function (z) {
+        vUvodu = z[0].isIntersecting;
+        ukazLauncher();
+      }, { rootMargin: '0px 0px -35% 0px' }).observe(uvod);
     }
     ukazLauncher();
   }

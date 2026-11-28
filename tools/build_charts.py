@@ -121,10 +121,13 @@ def x_axis(labels_at, n):
 
 
 def table(caption, head, rows):
+    """Tabulka s hodnotami grafu. Pavel 28. 11. 2026: na webu ji nezobrazovat. Zůstává skrytá jen
+    pro čtečky obrazovky a vyhledávače, aby čísla nebyla jen v grafu."""
     th = "".join(f"<th scope=\"col\">{escape(h)}</th>" for h in head)
     body = "".join("<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
-    return (f'<details class="viz-table"><summary>{escape(caption)}</summary>'
-            f'<div class="viz-scroll"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></details>')
+    # Obal div.sr: samotná tabulka by šířku 1 px nedodržela a posouvala by stránku do strany.
+    return (f'<div class="sr"><table><caption>{escape(caption)}</caption>'
+            f'<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def window(title, sub, inner):
@@ -270,8 +273,22 @@ def chart_a(full):
     aria = (f"E-shop A, {SHOW_MONTH} {SHOW_YEAR}: {num(A['obdobi']['objednavky'])} objednávek a PNO "
             f"{pct(A['obdobi']['pno'])}, v {BASE_LOK} {num(A['srovnani']['objednavky'])} objednávek a PNO "
             f"{pct(A['srovnani']['pno'])}.")
-    return (f'<div data-viz-group data-cross data-tips="{attr_json(a_tips(full))}" role="group" aria-label="{escape(aria)}">'
-            + "".join(parts) + "</div>" + a_table(full))
+    # Pro tlačítko Přehrát: den, objednávky a PNO dne (jen čísla, která graf už ukazuje).
+    dny = [[dm(d["datum"]), d["objednavky"] or 0, pct(d["pno"]) if d["pno"] is not None else "bez tržby"] for d in DAYS]
+    akce = [i for i in PEAK_I]
+    prehrat = (
+        f'<div class="prehrat" data-prehrat hidden>'
+        f'<button type="button" class="prehrat-b">Přehrát {SHOW_MONTH} po dnech</button>'
+        f'<p class="prehrat-stav"><span class="prehrat-kdy">{SHOW_MONTH.capitalize()} celkem</span>: '
+        f'<b class="prehrat-obj">{num(A["obdobi"]["objednavky"])} objednávek</b>, '
+        f'<span class="prehrat-pno-l">PNO</span> <b class="prehrat-pno">{pct(A["obdobi"]["pno"])}</b></p>'
+        f'<p class="sr" aria-live="polite" data-prehrat-sr></p></div>'
+    )
+    return (f'<div data-viz-group data-viz-anim data-cross data-tips="{attr_json(a_tips(full))}" '
+            f'data-dny="{attr_json(dny)}" data-akce="{attr_json([akce[0], akce[-1]] if akce else [])}" '
+            f'data-celkem="{attr_json([SHOW_MONTH.capitalize() + " celkem", num(A["obdobi"]["objednavky"]), pct(A["obdobi"]["pno"])])}" '
+            f'role="group" aria-label="{escape(aria)}">'
+            + "".join(parts) + "</div>" + prehrat + a_table(full))
 
 
 def kpi_a(n):
@@ -351,7 +368,7 @@ def chart_b():
     aria = (f"E-shop B, objednávky po měsících, {Y1} proti {Y0}. Sezóna {MESICE[s0 - 1]} až {MESICE[s1 - 1]}: "
             f"{num(B['sezona'][Y1])} proti {num(B['sezona'][Y0])}.")
     fig = (
-        f'<div data-viz-group data-tips="{attr_json(tips)}" role="group" aria-label="{escape(aria)}">'
+        f'<div data-viz-group data-viz-anim data-tips="{attr_json(tips)}" role="group" aria-label="{escape(aria)}">'
         f'<figure class="viz-fig"><figcaption class="viz-head"><span class="viz-title">Objednávky po měsících</span>'
         f'<span class="viz-note">{Y1} proti {Y0}</span></figcaption>{leg}'
         f'<div class="viz-plot" style="--n:{NB}">{grid_html(top, step, "n")}{band}<div class="viz-cols">{groups}</div></div>'
@@ -419,14 +436,14 @@ def heat_a():
         cells.append(f"<b>{DNY[d]}</b>")
         for h, v in enumerate(row):
             tip = [[f"{DNY_CELE[d]} {h}:00 až {h + 1}:00"], ["z nejsilnější hodiny", f"{num(v)}{NBSP}%", ""]]
-            cells.append(f'<span class="viz-cell" style="background:{heat_color(v)}" data-tip="{attr_json(tip)}"></span>')
+            cells.append(f'<span class="viz-cell" style="background:{heat_color(v)};--i:{h}" data-tip="{attr_json(tip)}"></span>')
     hours = "<span></span>" + "".join(
         f'<span style="grid-column:{h + 2}">{h}</span>' if h % 6 == 0 else "" for h in range(24))
     od, do = H["od"], H["do"]
     note = f"{MESICE[int(od[5:7]) - 1]} až {MESICE[int(do[5:7]) - 1]} {do[:4]}, den v týdnu × hodina"
     grad = f"linear-gradient(90deg,{heat_color(0)},{heat_color(50)},{heat_color(100)})"
     return (
-        f'<figure class="viz-fig"><figcaption class="viz-head"><span class="viz-title">Kdy chodí objednávky</span>'
+        f'<figure class="viz-fig" data-viz-anim><figcaption class="viz-head"><span class="viz-title">Kdy chodí objednávky</span>'
         f'<span class="viz-note">{escape(note)}</span></figcaption>'
         f'<div class="viz-heat" role="img" aria-label="{escape(N["heat_summary"])}">{"".join(cells)}</div>'
         f'<div class="viz-heat-x" aria-hidden="true">{hours}</div>'
@@ -554,16 +571,16 @@ N = {
     "heat_summary": _heat_summary(),
 }
 
-FOOT = ("Skutečná data z klientského dashboardu. Jméno e-shopu a částky v korunách nezveřejňuji, "
-        "počty objednávek a PNO jsou přesně tak, jak je dashboard ukazuje.")
+FOOT = ("Ilustrační příklad pro představu, jak vyhodnocení v dashboardu vypadá. "
+        "Nejde o výsledek konkrétního klienta, čísla klientů nezveřejňuji.")
 
 CHARTS = {
-    "a": window("Dashboard klienta", f"E-shop A · {SHOW_MONTH} {SHOW_YEAR}",
+    "a": window("Ukázka dashboardu", f"E-shop A · {SHOW_MONTH} {SHOW_YEAR}",
                 kpi_a(4) + chart_a(full=True)),
     "a_phases": phases_a(),
-    "b": window("Dashboard klienta", f"E-shop B · sezóna {Y1}", kpi_b() + chart_b()),
+    "b": window("Ukázka dashboardu", f"E-shop B · sezóna {Y1}", kpi_b() + chart_b()),
     # Krátký popisek: na mobilu se dlouhý text v liště lámal na dva řádky.
-    "heat": window("Dashboard klienta", "E-shop A · den a hodina", heat_a()),
+    "heat": window("Ukázka dashboardu", "E-shop A · den a hodina", heat_a()),
     "foot": f'<p class="viz-root viz-foot">{escape(FOOT)}</p>',
 }
 
@@ -597,7 +614,7 @@ def uvod_karta():
     return (
         f"{U_START}\n"
         '          <div class="karta karta-kpi">\n'
-        f'            <div class="karta-hlava"><p class="mala">E-shop A, {SHOW_MONTH} {SHOW_YEAR}</p><span class="pill-mala ok">skutečná data</span></div>\n'
+        f'            <div class="karta-hlava"><p class="mala">E-shop A, {SHOW_MONTH} {SHOW_YEAR}</p><span class="pill-mala">ilustrační data</span></div>\n'
         f'            <p class="velke">{N["a_orders"]} objednávek</p>\n'
         f'            <p class="pod">PNO <b>{N["a_pno"]}</b>, cíl {N["a_target"]}</p>\n'
         f'            <div class="mini" aria-hidden="true">{cols}</div>\n'
@@ -612,7 +629,7 @@ def homepage_block():
     nad = "nad cílem" if A["srovnani"]["pno"] > A["cil_pno"] else "pod cílem"
     a_case = (
         '<article class="konzole" aria-labelledby="h-pripad-a"><div class="pripad-mriz"><div>'
-        f'<div class="pripad-hlava"><span class="pripad-nazev">E-shop A, {SHOW_MONTH} {SHOW_YEAR}</span><span class="pill ok">Skutečná data</span></div>'
+        f'<div class="pripad-hlava"><span class="pripad-nazev">E-shop A, {SHOW_MONTH} {SHOW_YEAR}</span><span class="stitek">Ilustrační data</span></div>'
         f'<h3 class="vysledek" id="h-pripad-a">{N["a_orders"]} objednávek při PNO {N["a_pno"]}</h3>'
         '<ul class="pribeh">'
         f'<li><b>Výchozí stav</b><span>{BASE_MONTH.capitalize()}: {N["a_base_orders"]} objednávek, PNO {N["a_base_pno"]}, {nad} {N["a_target"]}.</span></li>'
@@ -624,7 +641,7 @@ def homepage_block():
     )
     b2b_case = (
         '<article class="panel" aria-labelledby="h-pripad-c"><div class="pripad-mriz"><div>'
-        '<div class="pripad-hlava"><span class="pripad-nazev">B2B firma</span><span class="stitek">Ukázková data</span></div>'
+        '<div class="pripad-hlava"><span class="pripad-nazev">B2B firma</span><span class="stitek">Ilustrační data</span></div>'
         '<h3 class="vysledek" id="h-pripad-c">Cena za kvalifikovanou poptávku, ne za formulář</h3>'
         '<ul class="pribeh">'
         '<li><b>Co se měří</b><span>Odeslané poptávky z webu. Náborové přihlášky zvlášť, aby se nemíchaly s obchodem.</span></li>'
@@ -640,7 +657,7 @@ def homepage_block():
     )
     b_case = (
         '<article class="panel" aria-labelledby="h-pripad-b"><div class="pripad-mriz"><div>'
-        '<div class="pripad-hlava"><span class="pripad-nazev">E-shop B, letní sortiment</span><span class="pill ok">Skutečná data</span></div>'
+        '<div class="pripad-hlava"><span class="pripad-nazev">E-shop B, letní sortiment</span><span class="stitek">Ilustrační data</span></div>'
         f'<h3 class="vysledek" id="h-pripad-b">V sezóně {N["b_season_change_txt"]} objednávek než loni</h3>'
         '<ul class="pribeh">'
         f'<li><b>Sezóna {N["b_season"]}</b><span>{N["b_season_y1"]} objednávek proti {N["b_season_y0"]} loni. '
@@ -648,15 +665,16 @@ def homepage_block():
         f'<li><b>PNO</b><span>{N["b_pno_months"].capitalize()} {N["b_pno"]}, {N["b_target_rel"]} {N["b_target"]}.</span></li>'
         '<li><b>Proč sezóna se sezónou</b><span>Mimo léto se skoro neprodává, celoroční průměr by výsledek zkreslil.</span></li>'
         '</ul></div>'
-        f'<div class="viz-root">{chart_b()}</div></div></article>'
+        f'<div class="viz-root">{chart_b()}</div></div>'
+        f'<p class="pata">{escape(FOOT)}</p></article>'
     )
     return (
         f"{H_START}\n"
         '      <div class="hlava">\n'
-        '        <h2 id="h-vysledky">Výsledky na skutečných datech</h2>\n'
+        '        <h2 id="h-vysledky">Jak vypadá vyhodnocení</h2>\n'
         '        <p class="odpoved">Výsledky neměřím podle toho, co hlásí Google Ads nebo Meta, ale na skutečných datech: '
         'objednávkách z e-shopu, poptávkách z webu a jejich stavu v CRM. U e-shopu sleduji PNO z tržeb bez DPH a bez dopravy, '
-        'u B2B cenu za kvalifikovanou poptávku.</p>\n'
+        'u B2B cenu za kvalifikovanou poptávku. Ukázky níž jsou ilustrační, čísla klientů nezveřejňuji.</p>\n'
         '      </div>\n'
         f'      <div class="pripady">{a_case}{b2b_case}{b_case}</div>\n'
         '      <p class="dal-odkaz"><a href="/jak-vyhodnocuji/">Jak přesně vyhodnocuji, s heatmapou a dalšími grafy</a></p>\n'
@@ -664,8 +682,115 @@ def homepage_block():
     )
 
 
+R_START = "<!-- ROZDIL:START (generovano tools/build_charts.py) -->"
+R_END = "<!-- ROZDIL:END -->"
+
+# Blok Čím se liší moje správa PPC (schválil Pavel 28. 11. 2026, body 3 a 4 návrhu).
+# Graf Tři systémy je ilustrační příklad. Barvy prošly validátorem dataviz na tmavém povrchu.
+TRI_OSA = 900
+TRI = {"eshop": 878, "meta": 824, "google": 56, "ga4": 590}
+SROVNANI = [
+    ("Podle čeho se rozhoduje", "Konverze, které si hlásí Google Ads a Meta.",
+     "Objednávky z e-shopu a poptávky z CRM."),
+    ("Na co se optimalizuje", "Obrat a ROAS z reklamního systému.",
+     "Marže. CPA počítám na nákup, ne na součet všech konverzí."),
+    ("Kanály", "Každý zvlášť, často jiný člověk.",
+     "Google, Sklik, Meta a srovnávače jako jedna strategie. Pozná se, když si dva kanály připíšou stejnou objednávku."),
+    ("S kým mluvíte", "Přes account managera.", "Přímo s tím, kdo ve vašem účtu pracuje."),
+    ("Přehled o výsledcích", "Export čísel jednou za měsíc.",
+     "Dashboard s vlastním přístupem a průběžně aktualizovanými daty. U každé změny víte, proč se udělala a co přinesla."),
+    ("B2B poptávky", "Každý odeslaný formulář je konverze.",
+     "Cena za kvalifikovanou poptávku z CRM, náborové přihlášky zvlášť."),
+    ("Účty a měření", "Přístup k účtu a měření nemusíte mít celý.",
+     "Účty jsou celou dobu vaše. Když spolupráce skončí, nic si neodnáším a účet funguje dál."),
+]
+
+
+def tri_graf():
+    def w(v):
+        return f"{v / TRI_OSA * 100:.2f}%"
+    reklama = TRI["meta"] + TRI["google"]
+    chybi = TRI["eshop"] - TRI["ga4"]
+
+    def tip(h, label, v, c):
+        return attr_json([[h], [label, num(v), c]])
+    radky = (
+        '<div class="tri-radek"><span class="tri-nazev">E-shop<small>platné objednávky</small></span>'
+        f'<div class="tri-stopa"><span class="tri-bar is-eshop" style="width:{w(TRI["eshop"])};--i:0" '
+        f'data-tip="{tip("E-shop", "platných objednávek", TRI["eshop"], "#C58628")}"></span></div>'
+        f'<b class="tri-hodnota">{num(TRI["eshop"])}</b></div>'
+        '<div class="tri-radek"><span class="tri-nazev">Reklamní systémy<small>připsané nákupy</small></span>'
+        f'<div class="tri-stopa"><span class="tri-skupina" style="width:{w(reklama)};--i:1">'
+        f'<span class="tri-bar is-meta" style="width:calc({TRI["meta"] / reklama * 100:.2f}% - 2px)" '
+        f'data-tip="{tip("Meta", "nákupů do 7 dnů po kliknutí", TRI["meta"], "#6A8CE8")}"></span>'
+        f'<span class="tri-bar is-google" style="width:{TRI["google"] / reklama * 100:.2f}%" '
+        f'data-tip="{tip("Google Ads", "konverzí podle nastavení účtu", TRI["google"], "#30A091")}"></span></span></div>'
+        f'<b class="tri-hodnota">{num(reklama)}</b>'
+        f'<span class="tri-rozpad"><span><i class="is-meta"></i>Meta {num(TRI["meta"])}</span>'
+        f'<span><i class="is-google"></i>Google Ads {num(TRI["google"])}</span></span></div>'
+        '<div class="tri-radek"><span class="tri-nazev">GA4<small>zaznamenané objednávky</small></span>'
+        f'<div class="tri-stopa"><span class="tri-bar is-ga4" style="width:{w(TRI["ga4"])};--i:2" '
+        f'data-tip="{tip("GA4", "zaznamenaných objednávek", TRI["ga4"], "#9E7AD4")}"></span>'
+        f'<span class="tri-chybi" style="left:{w(TRI["ga4"])};width:{w(chybi)}">chybí {num(chybi)}</span></div>'
+        f'<b class="tri-hodnota">{num(TRI["ga4"])}</b></div>'
+    )
+    aria = (f"Ilustrační příklad e-shopu za jeden měsíc: e-shop {num(TRI['eshop'])} platných objednávek, "
+            f"reklamní systémy si připsaly {num(reklama)} nákupů, Meta {num(TRI['meta'])} a Google Ads {num(TRI['google'])}, "
+            f"GA4 zaznamenal {num(TRI['ga4'])} objednávek.")
+    tab = table("Objednávky za měsíc podle zdroje", ["Zdroj", "Objednávky"], [
+        ["E-shop, platné objednávky", num(TRI["eshop"])], ["Meta, nákupy do 7 dnů po kliknutí", num(TRI["meta"])],
+        ["Google Ads, konverze", num(TRI["google"])], ["Reklamní systémy celkem", num(reklama)],
+        ["GA4, zaznamenané objednávky", num(TRI["ga4"])]])
+    return (
+        f'<figure class="viz-root tri-graf" data-viz-anim style="--tri-ref:{w(TRI["eshop"])}" role="group" aria-label="{escape(aria)}">'
+        '<figcaption class="viz-head"><span class="viz-title">Objednávky za měsíc podle zdroje</span>'
+        f'<span class="viz-note">čárkovaně {num(TRI["eshop"])} skutečných</span></figcaption>'
+        f'<div class="tri-radky">{radky}</div>{tab}</figure>'
+    )
+
+
+def rozdil_block():
+    rows ="".join(
+        f'<tr><th scope="row">{escape(t)}</th><td data-l="Běžná praxe">{escape(a)}</td><td data-l="U mě">{escape(b)}</td></tr>'
+        for t, a, b in SROVNANI)
+    return (
+        f"{R_START}\n"
+        '      <div class="hlava">\n'
+        '        <h2 id="h-rozdil">Čím se liší moje správa PPC</h2>\n'
+        '        <p class="odpoved">Hlavně tím, podle čeho se rozhoduje. Výsledek měřím na objednávkách z e-shopu a poptávkách z CRM, '
+        'ne na číslech, která si hlásí reklamní systémy. Mluvíte přímo se mnou, všechny kanály vedu jako jednu strategii '
+        'a účty zůstávají vaše.</p>\n'
+        '      </div>\n'
+        '      <article class="konzole tri" aria-labelledby="h-tri"><div class="pripad-mriz"><div>'
+        '<div class="pripad-hlava"><span class="pripad-nazev">Příklad e-shopu za jeden měsíc</span>'
+        '<span class="stitek">Ilustrační data</span></div>'
+        '<h3 class="vysledek" id="h-tri">Tři systémy, tři čísla</h3>'
+        '<ul class="pribeh">'
+        '<li><b>Reklamní systémy</b><span>Meta a Google Ads si dohromady připíšou víc nákupů, než měl e-shop objednávek. '
+        'Každý systém počítá po svém a o tom druhém neví.</span></li>'
+        f'<li><b>GA4</b><span>Zaznamená {num(TRI["ga4"])} objednávek, asi třetina mu chybí. '
+        'Typicky jde o lidi, kteří odmítnou cookies.</span></li>'
+        f'<li><b>Podle čeho rozhoduji</b><span>Podle {num(TRI["eshop"])} objednávek z e-shopu. '
+        'Rozpočet pak jde tam, kde přibývají skutečné objednávky.</span></li>'
+        f'</ul></div><div>{tri_graf()}</div></div>'
+        '<p class="pata">Ilustrační příklad. Meta počítá nákupy do 7 dnů po kliknutí na reklamu, Google Ads konverze podle '
+        'nastavení účtu, GA4 objednávky, které zaznamenal na webu.</p></article>\n'
+        '      <div class="srovnani-obal"><table class="srovnani">'
+        '<caption class="sr">Běžná správa PPC a jak pracuji já</caption>'
+        '<thead><tr><th scope="col"><span class="sr">Téma</span></th><th scope="col">Běžná praxe</th><th scope="col">U mě</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table></div>\n'
+        '      <p class="ferove"><b>Kdy je lepší agentura:</b> když potřebujete kreativní produkci, velký objem obsahu, '
+        'nepřetržité pokrytí a tým, který se zastoupí. Tohle sám nepokryju a nebudu předstírat, že ano.</p>\n'
+        f"      {R_END}"
+    )
+
+
 def main():
     s = io.open(HTML, encoding="utf-8").read()
+    if R_START not in s or R_END not in s:
+        sys.exit("CHYBA: markery ROZDIL nenalezeny v index.html")
+    i, j = s.index(R_START), s.index(R_END) + len(R_END)
+    s = s[:i] + rozdil_block() + s[j:]
     if H_START not in s or H_END not in s:
         sys.exit("CHYBA: markery VYHODNOCENI nenalezeny v index.html")
     i, j = s.index(H_START), s.index(H_END) + len(H_END)

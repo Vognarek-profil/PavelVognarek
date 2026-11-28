@@ -24,7 +24,7 @@ from build_charts import CHARTS, N  # noqa: E402  grafy a čísla pro /jak-vyhod
 SITE = {
     "base": "https://www.pavelvognarek.cz",
     "modified": "2026-11-26",
-    "home_modified": "2026-11-26",
+    "home_modified": "2026-11-28",
     "privacy_modified": "2026-11-21",
 }
 
@@ -56,6 +56,7 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "sprava-google-ads",
+        "modified": "2026-11-28",
         "nav_label": "Správa Google Ads",
         "teaser": "Search, Shopping a Performance Max pro e-shopy a B2B",
         "crumb": "Správa Google Ads",
@@ -174,6 +175,8 @@ PAGES = [
              "U malých rozpočtů je nejčastější chyba rozdrobení do příliš mnoha kampaní. Data se pak rozpadnou na tolik částí, že se algoritmus nemá z čeho učit. Řešení bývá zúžení na to, co má nejlepší marži a nejjasnější poptávku, a teprve pak rozšiřování. Někdy je odpověď i to, že Google Ads nejsou v dané fázi ten správný kanál, a řeknu to rovnou."),
             ("Používáte automatické bidding strategie, nebo ruční nabídky?",
              "Skoro vždy automatické, protože ruční nabídky dnes nemají jak konkurovat signálům, které má systém k dispozici. Podmínkou ale je funkční měření a dost konverzí. U účtu, který má pár konverzí měsíčně, automatická strategie jen znásobí šum, takže se tam začíná jinak: sběrem dat a mikrokonverzemi, které dávají smysl."),
+            ("Je správa AdWords totéž co správa Google Ads?",
+             "Ano. Google AdWords je původní název služby, dnes se jmenuje Google Ads. Pokud hledáte správu AdWords kampaní, jde o stejnou práci: vyhledávací kampaně, nákupní kampaně, Performance Max, měření a produktový feed."),
             ("Spravujete Google Ads i pro slovenský trh?",
              "Ano. Slovensko obsluhuji online a jazyk není překážka. Kampaně se pro SK ale nedají jen zkopírovat: jiná aukce, jiné ceny za klik, jiné zvyky ve vyhledávání a u e-shopů i jiná měna a lokalizace feedu. Právě proto se tam dá získat výhoda proti konkurenci, která nasadila české kampaně beze změny."),
         ],
@@ -451,10 +454,11 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "ppc-audit",
+        "modified": "2026-11-28",
         "nav_label": "Audit PPC",
         "teaser": "Kde se utrácí zbytečně a kde leží potenciál",
         "crumb": "Audit PPC",
-        "title": "Audit PPC kampaní a měření | Pavel Vognárek",
+        "title": "Audit PPC účtu a kampaní: Google Ads, Sklik a Meta | Pavel Vognárek",
         "description": "Audit PPC účtu, měření a produktového feedu s konkrétním plánem na výstupu. Google Ads, Sklik, Meta Ads a srovnávače. Trvá 1 až 2 týdny, konzultace zdarma.",
         "service_name": "Audit PPC kampaní",
         "service_type": "Audit reklamních účtů a měření",
@@ -560,6 +564,8 @@ PAGES = [
              "Ne. Audit je uzavřená služba a klidně skončí předáním plánu vašemu týmu nebo stávající agentuře. Považuju to za normální výsledek, ne za neúspěch. Pokud dává smysl pokračovat správou, řekneme si to, ale není to podmínka a nedělám audit tak, aby k tomu vedl."),
             ("Auditujete i účty, které spravuje jiná agentura?",
              "Ano, a je to dost častý důvod, proč si audit lidé objednávají. Snažím se držet věcný tón: cílem je popsat stav účtu, ne najít viníka. Někdy z auditu vyjde, že agentura odvádí dobrou práci a problém je jinde, například v marži nebo v konkurenci. To je taky užitečný výsledek."),
+            ("Děláte audit i pro slovenské e-shopy a firmy?",
+             "Ano. Slovensko obsluhuji online a jazyk není překážka, audit i jeho výstup dostanete v češtině, které na Slovensku rozumíte bez překladu. Pro slovenský trh procházím Google Ads, Meta Ads, měření a produktový feed pro Heureka.sk a další slovenské srovnávače. Objednat ho můžete i k účtu, který spravuje vaše agentura."),
             ("Řešíte v auditu i konkurenci a ceny?",
              "V rozsahu, který jde poctivě doložit z dostupných dat. To znamená podíl zobrazení, ztracený podíl kvůli rozpočtu a kvůli hodnocení, aukční přehledy a u e-shopů cenové srovnání ve srovnávačích. Nedělám odhady tržeb konkurence z nástrojů třetích stran, protože ta čísla bývají natolik nepřesná, že se podle nich nedá rozhodovat."),
         ],
@@ -567,6 +573,7 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "ppc-specialista-brno",
+        "modified": "2026-11-28",
         "nav_label": "PPC specialista Brno",
         "teaser": "Osobní spolupráce v Brně a okolí",
         "crumb": "PPC specialista Brno",
@@ -576,7 +583,7 @@ PAGES = [
         "service_type": "Správa PPC kampaní",
         "area": ["Česká republika"],
         "h1": "PPC specialista pro Brno<br><span>a okolí</span>",
-        "lead": "Praxi jsem sbíral v brněnských agenturách, jako Team Leader PPC v In Creative a jako konzultant v ROIMARK, a dnes spolupracuji s firmami z Brna napřímo. Spravuji Google Ads, Sklik, Meta Ads a zbožové srovnávače. Osobní schůzka v Brně není problém, ale spolupráci vedu z větší části online.",
+        "lead": "Praxi jsem sbíral v brněnských agenturách, jako Team Leader PPC v In Creative a jako konzultant v ROIMARK, a dnes spolupracuji s firmami z Brna napřímo. Spravuji PPC reklamu pro brněnské firmy: Google Ads, Sklik, Meta Ads a zbožové srovnávače. Osobní schůzka v Brně není problém, ale spolupráci vedu z větší části online.",
         "faq_title": "Časté otázky ke spolupráci v Brně",
         "cta_title": "Sejdeme se v Brně, nebo online",
         "cta_text": "Úvodní konzultace trvá asi 30 minut a je zdarma. Můžeme ji vzít přes Google Meet, nebo se potkat osobně v Brně.",
@@ -639,20 +646,21 @@ PAGES = [
     # Nikdy je nepsat natvrdo, jinak se po dalším exportu dat rozejdou s grafy.
     {
         "slug": "jak-vyhodnocuji",
+        "modified": "2026-11-28",
         "nav_label": "Jak vyhodnocuji",
         "teaser": "PNO ze skutečných objednávek, ukázky z dashboardu",
         "crumb": "Jak vyhodnocuji",
         "title": "Vyhodnocení PPC kampaní a reporting | Pavel Vognárek",
-        "description": "Jak vyhodnocuji PPC kampaně: denní dashboard a PNO ze skutečných objednávek v e-shopu, ne z čísel reklamních systémů. Ukázky na reálných datech dvou e-shopů.",
+        "description": "Jak vyhodnocuji PPC kampaně: dashboard a PNO ze skutečných objednávek v e-shopu, ne z čísel reklamních systémů. Ilustrační ukázky pro e-shop i B2B firmu.",
         "service_name": "Vyhodnocení a reporting PPC kampaní",
         "service_type": "Reporting a vyhodnocení výkonnostního marketingu",
         "area": ["Česká republika", "Slovensko"],
         "css": ["/assets/css/charts.css"],
         "js": ["/assets/js/charts.js"],
         "h1": "Vyhodnocení PPC kampaní<br><span>na skutečných objednávkách a poptávkách</span>",
-        "lead": "Google Ads i Meta si rády připíšou stejnou objednávku. Proto výsledky nevyhodnocuji v reklamních systémech, ale v dashboardu, kde se potkají skutečné objednávky z e-shopu s náklady ze všech reklamních účtů. Níž jsou ukázky na reálných datech dvou e-shopů, které spravuji, a ukázka B2B firmy, kde se místo objednávek počítají poptávky.",
+        "lead": "Google Ads i Meta si rády připíšou stejnou objednávku. Proto výsledky nevyhodnocuji v reklamních systémech, ale v dashboardu, kde se potkají skutečné objednávky z e-shopu s náklady ze všech reklamních účtů. Níž jsou ilustrační ukázky dvou e-shopů a B2B firmy, kde se místo objednávek počítají poptávky. Čísla klientů nezveřejňuji.",
         "faq_title": "Časté otázky k vyhodnocování",
-        "cta_title": "Chcete takový přehled i pro svůj e-shop?",
+        "cta_title": "Chcete takový přehled i pro svůj e-shop nebo firmu?",
         "cta_text": "Úvodní konzultace trvá asi 30 minut a je zdarma. Projdeme, jak dnes vyhodnocujete kampaně a co by vám ukázal přehled postavený na skutečných objednávkách.",
         "form_placeholder": "Napište mi, na jaké platformě běží váš e-shop a jak dnes vyhodnocujete výsledky kampaní...",
         "related": ["ppc-pro-eshopy", "sprava-google-ads", "sprava-meta-ads"],
@@ -680,7 +688,7 @@ PAGES = [
   <div class="card"><h3>Náklady po kanálech</h3><p>Denní spend rozdělený podle reklamních účtů a PNO proti cílové hranici.</p></div>
   <div class="card"><h3>Slevy a akce</h3><p>Kolik objednávek šlo přes slevový kód, kolik vynesly a jaký objem slevy stály.</p></div>
   <div class="card"><h3>Roční zhodnocení</h3><p>Měsíc po měsíci proti loňsku, aby se sezóna nepletla s výsledkem.</p></div>
-  <div class="card"><h3>Kdy chodí objednávky</h3><p>Den v týdnu a hodina. Podklad pro načasování akcí a rozložení rozpočtu.</p></div>
+  <div class="card"><h3>Den a hodina objednávek</h3><p>Den v týdnu a hodina. Podklad pro načasování akcí a rozložení rozpočtu.</p></div>
   <div class="card"><h3>Bestselleři</h3><p>Které produkty táhnou tržby, aby se rozpočet nelil do zboží, které se prodá samo.</p></div>
 </div>
 <p>Takhle dashboard vypadá. Snímky jsou z ukázkového e-shopu s vymyšlenými čísly, skutečné účty klientů nezveřejňuji.</p>
@@ -697,7 +705,7 @@ PAGES = [
             {
                 "h2": f"Ukázka: e-shop A, {N['a_month']} {N['a_year']}",
                 "html": f"""
-<p>{N['a_base_month'].capitalize()} skončil na {N['a_base_orders']} objednávkách a PNO {N['a_base_pno']}, tedy nad cílem {N['a_target']}. V {N['a_month_lok']} přišlo {N['a_orders']} objednávek při PNO {N['a_pno']}.</p>
+<p>Ilustrační příklad slevové akce. {N['a_base_month'].capitalize()} skončil na {N['a_base_orders']} objednávkách a PNO {N['a_base_pno']}, tedy nad cílem {N['a_target']}. V {N['a_month_lok']} přišlo {N['a_orders']} objednávek při PNO {N['a_pno']}.</p>
 {CHARTS['a']}
 <p>Špičku od {N['a_peak_from']} do {N['a_peak_to']} táhla slevová akce. Proto se nedívám jen na ni, ale i na dny před ní a po ní:</p>
 {CHARTS['a_phases']}
@@ -713,10 +721,10 @@ PAGES = [
                 "h2": "Ukázka: sezónní e-shop B",
                 "class": "bg-light",
                 "html": f"""
-<p>E-shop B prodává letní sortiment a mimo sezónu má celé týdny bez objednávky. Roční průměr u něj nic neříká, a proto ho vůbec nepoužívám. Srovnává se sezóna se sezónou.</p>
+<p>Ilustrační příklad sezónního e-shopu. E-shop B prodává letní sortiment a mimo sezónu má celé týdny bez objednávky. Roční průměr u něj nic neříká, a proto ho vůbec nepoužívám. Srovnává se sezóna se sezónou.</p>
 {CHARTS['b']}
 <p>Srovnání měsíc proti měsíci by v {N['b_drop_lok']} vypadalo jako propad {N['b_drop_words']}: {N['b_drop_y1']} objednávek proti {N['b_drop_y0']} loni. Sezóna {N['b_season']} přitom skončila na {N['b_season_y1']} objednávkách proti {N['b_season_y0']} loni, tedy {N['b_season_change_txt']}, a {N['b_rise_month']} přinesl {N['b_rise_x']}krát víc objednávek než loni. Kdo by vyhodnocoval po jednom měsíci, sahal by na rozpočet ve chvíli, kdy sezóna teprve začínala.</p>
-<p>PNO za {N['b_pno_months']} {N['b_y1']} vyšlo na {N['b_pno']}, {N['b_target_rel']} {N['b_target']}. Starší PNO neukazuji, protože dashboard sčítá náklady z Google Ads i z Mety až od {N['b_pno_from']}. Srovnání s dřívějškem by míchalo dvě různě spočítaná čísla.</p>
+<p>PNO za {N['b_pno_months']} {N['b_y1']} vyšlo na {N['b_pno']}, {N['b_target_rel']} {N['b_target']}.</p>
 """,
             },
             {
@@ -755,9 +763,9 @@ PAGES = [
             ("Co když za nějaký den chybí data z e-shopu?",
              "Dashboard si u každého dne eviduje, jestli data z e-shopu opravdu dorazila. Den bez potvrzených dat je označený jako neúplný, takže se nula objednávek nezamění za den, kdy se nic neprodalo."),
             ("Jsou snímky z dashboardu skutečné?",
-             "Dashboard je skutečný, čísla na snímcích ne. Snímky jsou z ukázkového e-shopu s vymyšlenými daty, protože účty klientů nezveřejňuji. Grafy e-shopu A a e-shopu B jsou naopak překreslené ze skutečných dat, jen bez jména e-shopu a bez částek v korunách."),
-            ("Proč u ukázek neuvádíte jméno e-shopu ani částky?",
-             "Čísla klientů patří klientům. Ukázky jsou ze skutečných dat, ale bez jména e-shopu a bez tržeb v korunách. Počty objednávek a PNO jsou přesně tak, jak je ukazuje dashboard. Na úvodní konzultaci rád projdu, jak by takový přehled vypadal pro váš e-shop."),
+             "Dashboard je skutečný, čísla v ukázkách ne. Snímky i grafy e-shopu A a e-shopu B jsou ilustrační, protože účty klientů nezveřejňuji. Ukazují, jak vyhodnocení vypadá a co se z něj dá vyčíst."),
+            ("Proč neukazujete čísla konkrétních klientů?",
+             "Čísla klientů patří klientům. Ukázky na webu jsou proto ilustrační: ukazují, jak vyhodnocení vypadá a co se z něj dá vyčíst. Na úvodní konzultaci rád projdu, jak by takový přehled vypadal pro váš e-shop nebo firmu."),
         ],
     },
 ]

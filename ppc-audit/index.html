@@ -31,15 +31,17 @@
     } catch(e) {}
   </script>
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager: skript se stáhne až po načtení stránky, aby o přenos nesoupeřil s úvodní fotkou
+       (schválil Pavel 28. 11. 2026). Události v dataLayer se do té doby řadí do fronty, Consent Mode výše platí dál. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  new Date().getTime(),event:'gtm.js'});function n(){var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+  if(d.readyState==='complete')n();else w.addEventListener('load',n);
   })(window,document,'script','dataLayer','GTM-MQPCXPXD');</script>
   <!-- End Google Tag Manager -->
 
-  <title>Audit PPC kampaní a měření | Pavel Vognárek</title>
+  <title>Audit PPC účtu a kampaní: Google Ads, Sklik a Meta | Pavel Vognárek</title>
   <meta name="description" content="Audit PPC účtu, měření a produktového feedu s konkrétním plánem na výstupu. Google Ads, Sklik, Meta Ads a srovnávače. Trvá 1 až 2 týdny, konzultace zdarma."/>
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
   <meta name="author" content="Pavel Vognárek"/>
@@ -59,7 +61,7 @@
 
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://www.pavelvognarek.cz/ppc-audit/"/>
-  <meta property="og:title" content="Audit PPC kampaní a měření | Pavel Vognárek"/>
+  <meta property="og:title" content="Audit PPC účtu a kampaní: Google Ads, Sklik a Meta | Pavel Vognárek"/>
   <meta property="og:description" content="Audit PPC účtu, měření a produktového feedu s konkrétním plánem na výstupu. Google Ads, Sklik, Meta Ads a srovnávače. Trvá 1 až 2 týdny, konzultace zdarma."/>
   <meta property="og:image" content="https://www.pavelvognarek.cz/og_pavel_vognarek.jpg"/>
   <meta property="og:image:type" content="image/jpeg"/>
@@ -70,7 +72,7 @@
   <meta property="og:site_name" content="Pavel Vognárek"/>
 
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Audit PPC kampaní a měření | Pavel Vognárek"/>
+  <meta name="twitter:title" content="Audit PPC účtu a kampaní: Google Ads, Sklik a Meta | Pavel Vognárek"/>
   <meta name="twitter:description" content="Audit PPC účtu, měření a produktového feedu s konkrétním plánem na výstupu. Google Ads, Sklik, Meta Ads a srovnávače. Trvá 1 až 2 týdny, konzultace zdarma."/>
   <meta name="twitter:image" content="https://www.pavelvognarek.cz/og_pavel_vognarek.jpg"/>
   <meta name="twitter:image:alt" content="Pavel Vognárek, PPC specialista a Google Ads konzultant z Břeclavi"/>
@@ -83,7 +85,7 @@
         "@type": "WebPage",
         "@id": "https://www.pavelvognarek.cz/ppc-audit/#webpage",
         "url": "https://www.pavelvognarek.cz/ppc-audit/",
-        "name": "Audit PPC kampaní a měření | Pavel Vognárek",
+        "name": "Audit PPC účtu a kampaní: Google Ads, Sklik a Meta | Pavel Vognárek",
         "description": "Audit PPC účtu, měření a produktového feedu s konkrétním plánem na výstupu. Google Ads, Sklik, Meta Ads a srovnávače. Trvá 1 až 2 týdny, konzultace zdarma.",
         "isPartOf": {
           "@id": "https://www.pavelvognarek.cz/#website"
@@ -92,7 +94,7 @@
           "@id": "https://www.pavelvognarek.cz/ppc-audit/#service"
         },
         "inLanguage": "cs-CZ",
-        "dateModified": "2026-11-26",
+        "dateModified": "2026-11-28",
         "breadcrumb": {
           "@id": "https://www.pavelvognarek.cz/ppc-audit/#breadcrumb"
         }
@@ -179,6 +181,14 @@
           },
           {
             "@type": "Question",
+            "name": "Děláte audit i pro slovenské e-shopy a firmy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ano. Slovensko obsluhuji online a jazyk není překážka, audit i jeho výstup dostanete v češtině, které na Slovensku rozumíte bez překladu. Pro slovenský trh procházím Google Ads, Meta Ads, měření a produktový feed pro Heureka.sk a další slovenské srovnávače. Objednat ho můžete i k účtu, který spravuje vaše agentura."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Řešíte v auditu i konkurenci a ceny?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -191,7 +201,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/site.css?v=0bff061f"/>
+  <link rel="stylesheet" href="/assets/css/site.css?v=e9c07cc3"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=PV&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap"/></noscript>
@@ -358,6 +368,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="faq-a">Ano, a je to dost častý důvod, proč si audit lidé objednávají. Snažím se držet věcný tón: cílem je popsat stav účtu, ne najít viníka. Někdy z auditu vyjde, že agentura odvádí dobrou práci a problém je jinde, například v marži nebo v konkurenci. To je taky užitečný výsledek.</div>
         </details>
         <details class="faq-item">
+          <summary class="faq-q">Děláte audit i pro slovenské e-shopy a firmy? <span class="faq-toggle" aria-hidden="true">+</span></summary>
+          <div class="faq-a">Ano. Slovensko obsluhuji online a jazyk není překážka, audit i jeho výstup dostanete v češtině, které na Slovensku rozumíte bez překladu. Pro slovenský trh procházím Google Ads, Meta Ads, měření a produktový feed pro Heureka.sk a další slovenské srovnávače. Objednat ho můžete i k účtu, který spravuje vaše agentura.</div>
+        </details>
+        <details class="faq-item">
           <summary class="faq-q">Řešíte v auditu i konkurenci a ceny? <span class="faq-toggle" aria-hidden="true">+</span></summary>
           <div class="faq-a">V rozsahu, který jde poctivě doložit z dostupných dat. To znamená podíl zobrazení, ztracený podíl kvůli rozpočtu a kvůli hodnocení, aukční přehledy a u e-shopů cenové srovnání ve srovnávačích. Nedělám odhady tržeb konkurence z nástrojů třetích stran, protože ta čísla bývají natolik nepřesná, že se podle nich nedá rozhodovat.</div>
         </details>
@@ -433,7 +447,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/ppc-specialista-brno/">PPC Brno</a>
       <a href="/jak-vyhodnocuji/">Vyhodnocení</a>
       </div>
-      <p>Aktualizováno <time datetime="2026-11-26">26. 11. 2026</time></p>
+      <p>Aktualizováno <time datetime="2026-11-28">28. 11. 2026</time></p>
       <p>&copy; 2026 Pavel Vognárek, PPC specialista a konzultant, Zárybnická 457, 691 02 Velké Bílovice, IČO 76591867</p>
       <p><a href="/zasady-ochrany-osobnich-udaju.html">Zásady ochrany osobních údajů</a> &nbsp; <a href="#" data-cookie-settings>Nastavení cookies</a></p>
     </div>
@@ -481,10 +495,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.disabled = false; btn.textContent = 'Odeslat zprávu';
     });
   </script>
-  <link rel="stylesheet" href="/assets/css/consent.css?v=e511823f"/>
-  <link rel="stylesheet" href="/assets/css/asistent.css?v=8326198e" media="print" onload="this.media='all';this.onload=null"/>
+  <link rel="stylesheet" href="/assets/css/consent.css?v=d6b6d5c8"/>
+  <link rel="stylesheet" href="/assets/css/asistent.css?v=b157efe6" media="print" onload="this.media='all';this.onload=null"/>
   <script src="/assets/js/consent.js?v=88b54217" defer></script>
   <script src="/assets/js/diagnostika-data.js?v=11be644d" defer></script>
-  <script src="/assets/js/asistent.js?v=8363d8a3" defer></script>
+  <script src="/assets/js/asistent.js?v=19436292" defer></script>
 </body>
 </html>
