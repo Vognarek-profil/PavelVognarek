@@ -1,20 +1,10 @@
 // Asistent Diagnostika: přijme odpovědi z průvodce na webu a pošle Pavlovi podrobný e-mail.
 // Otázky a volby bere ze stejného souboru jako prohlížeč, takže přijme jen to, co web nabízí.
 const D = require('../assets/js/diagnostika-data.js');
-const { createRateLimiter, clientIp, parseBody, EMAIL_RE, sendMail } = require('./_lib/mail');
+const { createRateLimiter, clientIp, originAllowed, parseBody, EMAIL_RE, sendMail } = require('./_lib/mail');
 const { buildEmail } = require('./_lib/diagnostika-email');
 
 const tooManyRequests = createRateLimiter(10 * 60 * 1000, 5);
-
-// Odkud smí požadavek přijít: produkční doména, náhledy projektu na Vercelu, lokální vývoj.
-function originAllowed(req) {
-  const src = req.headers.origin || req.headers.referer || '';
-  let host;
-  try { host = new URL(src).hostname; } catch (e) { return false; }
-  return host === 'www.pavelvognarek.cz' || host === 'pavelvognarek.cz'
-    || /^pavel-vognarek(-[a-z0-9-]+)?\.vercel\.app$/.test(host)
-    || host === 'localhost' || host === '127.0.0.1';
-}
 
 const LIMITY = { text: 2000, jmeno: 200, email: 200, telefon: 50, web: 300, stranka: 200 };
 const ZDROJE = ['hero', 'problem', 'kontakt', 'plovouci', 'stranka'];

@@ -1,4 +1,4 @@
-const { createRateLimiter, clientIp, parseBody, esc, EMAIL_RE, sendMail } = require('./_lib/mail');
+const { createRateLimiter, clientIp, originAllowed, parseBody, esc, EMAIL_RE, sendMail } = require('./_lib/mail');
 
 // Max 5 odeslání z jedné IP za 10 minut (jen v paměti instance, viz _lib/mail.js).
 const tooManyRequests = createRateLimiter(10 * 60 * 1000, 5);
@@ -7,6 +7,9 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!originAllowed(req)) {
+    return res.status(403).json({ error: 'Požadavek nepřišel z webu pavelvognarek.cz.' });
   }
 
   if (tooManyRequests(clientIp(req))) {

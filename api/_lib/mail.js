@@ -29,6 +29,17 @@ function clientIp(req) {
     || (req.socket && req.socket.remoteAddress) || 'unknown';
 }
 
+// Odkud smí požadavek přijít: produkční doména, náhledy projektu na Vercelu, lokální vývoj.
+// Zastaví posílání z cizích stránek v prohlížeči. Skript hlavičku podvrhne, proti tomu je rate limit.
+function originAllowed(req) {
+  const src = req.headers.origin || req.headers.referer || '';
+  let host;
+  try { host = new URL(src).hostname; } catch (e) { return false; }
+  return host === 'www.pavelvognarek.cz' || host === 'pavelvognarek.cz'
+    || /^pavel-vognarek(-[a-z0-9-]+)?\.vercel\.app$/.test(host)
+    || host === 'localhost' || host === '127.0.0.1';
+}
+
 function parseBody(req) {
   return typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 }
@@ -65,4 +76,4 @@ async function sendMail({ replyTo, subject, text, html }) {
   return true;
 }
 
-module.exports = { createRateLimiter, clientIp, parseBody, esc, EMAIL_RE, sendMail };
+module.exports = { createRateLimiter, clientIp, originAllowed, parseBody, esc, EMAIL_RE, sendMail };
