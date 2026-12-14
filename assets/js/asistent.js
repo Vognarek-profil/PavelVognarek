@@ -303,6 +303,7 @@
           stav.hotovo = true;
           uloz();
           dl({ event: 'form_submit', form_id: 'asistent', form_location: window.location.pathname });
+          dl({ event: 'generate_lead', form_id: 'asistent', form_location: window.location.pathname });
           vykresli(true);
         });
       }).catch(function (err) {
@@ -330,7 +331,7 @@
         h('span', { class: 'pv-as-ava', 'aria-hidden': 'true', text: 'PV' }),
         h('div', { class: 'pv-as-titles' }, [
           h('strong', { id: 'pvAsTitle', text: 'Diagnostika' }),
-          h('span', { text: 'Pavel Vognárek · automatický průvodce' })
+          h('span', { text: 'Pavel Vognárek, automatický průvodce' })
         ]),
         zavrit
       ]),
@@ -405,6 +406,14 @@
       e.preventDefault();
       otevri({ zdroj: el.getAttribute('data-asistent'), problem: el.getAttribute('data-asistent-problem') });
     });
+    // Kliky na telefon a e-mail pro GA4 (14. 12. 2026). V GTM k nim patří značky click_phone a click_email.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+      if (!a) return;
+      var tel = a.getAttribute('href').indexOf('tel:') === 0;
+      var misto = a.closest('nav') ? 'hlavicka' : a.closest('footer') ? 'paticka' : a.closest('#kontakt') ? 'kontakt' : 'stranka';
+      dl({ event: tel ? 'click_phone' : 'click_email', link_location: misto, page_location: window.location.pathname });
+    });
     launcher = h('button', { type: 'button', class: 'pv-as-launch', 'aria-haspopup': 'dialog', hidden: true,
       onclick: function () { otevri({ zdroj: 'plovouci' }); } }, [
       h('span', { class: 'pv-as-launch-ico', 'aria-hidden': 'true' }),
@@ -423,6 +432,33 @@
         ukazLauncher();
       }, { rootMargin: '0px 0px -35% 0px' }).observe(uvod);
     }
+    // 14. 12. 2026: bublina nesmí ležet přes obsah. Ve Službách a v Kontaktu se neukáže (stejná nabídka
+    // je přímo na stránce, v Kontaktu ležela přes formulář a telefon), při posunu dolů zajede.
+    if (window.IntersectionObserver) {
+      var videt = [];
+      var io = new IntersectionObserver(function (z) {
+        z.forEach(function (x) {
+          var i = videt.indexOf(x.target);
+          if (x.isIntersecting && i < 0) videt.push(x.target);
+          if (!x.isIntersecting && i >= 0) videt.splice(i, 1);
+        });
+        document.body.classList.toggle('pv-as-bez', videt.length > 0);
+      });
+      ['#sluzby', '#kontakt'].forEach(function (s) { var el = document.querySelector(s); if (el) io.observe(el); });
+    }
+    var posledni = window.scrollY, ceka = false;
+    window.addEventListener('scroll', function () {
+      if (ceka) return;
+      ceka = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, rozdil = y - posledni;
+        if (Math.abs(rozdil) > 12) {
+          document.body.classList.toggle('pv-as-dolu', rozdil > 0 && y > 200);
+          posledni = y;
+        }
+        ceka = false;
+      });
+    }, { passive: true });
     ukazLauncher();
   }
 

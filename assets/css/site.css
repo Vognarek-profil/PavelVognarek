@@ -7,6 +7,32 @@
    Barvy a písma jen přes tokeny níže, mimo :root žádná barva webu.
    ────────────────────────────────────────────────────────────────────────── */
 
+/* Záložní písma se sladěnými rozměry (14. 12. 2026). Geologica se stahuje až po načtení stránky a byla
+   širší než Segoe UI, Arial i Roboto, takže se po její výměně text zalomil jinak a obsah poskočil
+   (CLS 0,1 až 0,15 na mobilu). size-adjust podle šířky české věty, po pásmech řezů, které web používá
+   (360 text, 450 a 500 až 550 doplňky, 600 a 620, 640 a 650, 680 až 720 nadpisy). Výška řádku podle
+   Geologicy: ascent 0,98, descent 0,28. Segoe = Windows, Arial = Mac a iPhone, Roboto = Android. */
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI"),local("SegoeUI");font-weight:100 419;size-adjust:107.65%;ascent-override:91.03%;descent-override:26.01%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI"),local("SegoeUI");font-weight:420 479;size-adjust:109.11%;ascent-override:89.82%;descent-override:25.66%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI Semibold"),local("SegoeUI-Semibold");font-weight:480 579;size-adjust:106.85%;ascent-override:91.72%;descent-override:26.20%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI Semibold"),local("SegoeUI-Semibold");font-weight:580 629;size-adjust:108.06%;ascent-override:90.69%;descent-override:25.91%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI Bold"),local("SegoeUI-Bold");font-weight:630 669;size-adjust:104.64%;ascent-override:93.65%;descent-override:26.76%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Segoe";src:local("Segoe UI Bold"),local("SegoeUI-Bold");font-weight:670 1000;size-adjust:105.42%;ascent-override:92.96%;descent-override:26.56%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial"),local("ArialMT");font-weight:100 419;size-adjust:105.10%;ascent-override:93.24%;descent-override:26.64%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial"),local("ArialMT");font-weight:420 479;size-adjust:106.52%;ascent-override:92.00%;descent-override:26.29%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial"),local("ArialMT");font-weight:480 579;size-adjust:107.69%;ascent-override:91.00%;descent-override:26.00%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:580 629;size-adjust:102.32%;ascent-override:95.78%;descent-override:27.36%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:630 669;size-adjust:103.00%;ascent-override:95.14%;descent-override:27.18%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Arial";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:670 1000;size-adjust:103.77%;ascent-override:94.44%;descent-override:26.98%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto"),local("Roboto-Regular");font-weight:100 419;size-adjust:107.20%;ascent-override:91.42%;descent-override:26.12%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto"),local("Roboto-Regular");font-weight:420 479;size-adjust:108.64%;ascent-override:90.21%;descent-override:25.77%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto Medium"),local("Roboto-Medium");font-weight:480 579;size-adjust:108.59%;ascent-override:90.25%;descent-override:25.79%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:580 629;size-adjust:108.68%;ascent-override:90.17%;descent-override:25.76%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:630 669;size-adjust:109.40%;ascent-override:89.58%;descent-override:25.59%;line-gap-override:0%}
+@font-face{font-family:"Geologica Fallback Roboto";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:670 1000;size-adjust:110.22%;ascent-override:88.92%;descent-override:25.40%;line-gap-override:0%}
+/* Šířky textu v em, ne v ch: ch se počítá z číslice 0 aktuálně stažené části písma a při načítání
+   Geologicy se měnil, řádek se na chvíli zalomil jinak (CLS). Hodnoty = původní ch × 0,6782. */
+
 :root{
   --stranka:#0B1322;
   --panel:#131E33;
@@ -29,7 +55,7 @@
   --bila:#FFFFFF;
   --logo-ctverec:#2449C8;
   --stin:rgba(0,0,0,.45);
-  --f:"Geologica","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f:"Geologica","Geologica Fallback Segoe","Geologica Fallback Arial","Geologica Fallback Roboto","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-logo:"Inter","Arial Black","Arial",sans-serif;
   --radius:18px;
   color-scheme:dark;
@@ -63,7 +89,7 @@ a{color:var(--modra);text-underline-offset:.18em}
 section{padding-block:3.5rem}
 h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.6rem);font-weight:680;line-height:1.08;letter-spacing:-.02em}
 h3{font-size:1.18rem;font-weight:620;line-height:1.25;letter-spacing:-.005em}
-.hlava{display:grid;gap:.75rem;max-width:66ch;margin-bottom:2rem}
+.hlava{display:grid;gap:.75rem;max-width:44.78em;margin-bottom:2rem}
 .odpoved,.answer-first{font-size:1.12rem;line-height:1.55}
 .tlumene,.muted{color:var(--text-2);font-size:.9375rem}
 .section-tag{display:none}
@@ -89,6 +115,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav-cta{display:none;align-items:center;min-height:42px;padding:.5rem 1rem;border-radius:9px;background:var(--signal);
   color:var(--na-signalu);font-weight:650;text-decoration:none;white-space:nowrap}
 .nav-cta:hover{text-decoration:underline}
+.nav-volat{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.45rem .85rem;border-radius:9px;
+  background:var(--noc-2);color:var(--na-noci);font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.nav-volat svg{width:17px;height:17px;fill:currentColor;flex:none}
+.nav-volat:hover{text-decoration:underline}
 .nav-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;
   padding:0;border:0;border-radius:9px;background:var(--noc-2);cursor:pointer;flex-shrink:0}
 .nav-toggle span{display:block;width:18px;height:2px;background:var(--na-noci);border-radius:2px;transition:transform .2s ease-out,opacity .2s}
@@ -101,6 +131,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .nav-links a{font-size:.975rem;padding:.3rem 0;border:0}
   .nav-tel{display:block}
   .nav-cta{display:inline-flex}
+  .nav-volat{display:none}
+  /* Homepage: logo zarovnané s obsahem (kontejner 1200 px), podstránky mají v menu víc položek a zůstávají */
+  .site-nav:not(.ma-hodne){padding-inline:max(18px,calc((100% - 1200px) / 2 + 18px))}
 }
 .site-nav.ma-hodne .nav-links{gap:1.1rem}
 .site-nav.ma-hodne .nav-links a{font-size:.92rem}
@@ -132,7 +165,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .uvod h1{font-size:1.02rem;font-weight:550;line-height:1.4;color:var(--na-noci-2);letter-spacing:0;font-variation-settings:"CRSV" 0,"SHRP" 0}
 .uvod h1 span{color:var(--na-noci)}
 .claim{font-size:clamp(2.5rem,1.3rem + 5vw,4.8rem);font-weight:720;line-height:.98;letter-spacing:-.03em;margin-top:.9rem;color:var(--bila)}
-.perex{font-size:1.18rem;line-height:1.5;max-width:40ch;margin-top:1.3rem}
+.perex{font-size:1.18rem;line-height:1.5;max-width:27.13em;margin-top:1.3rem}
 .drobne{font-size:.875rem;color:var(--na-noci-2);margin-top:.8rem}
 .vizual{position:relative;max-width:470px;width:100%;justify-self:center}
 .portret{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:750/800;background:var(--noc-2)}
@@ -144,45 +177,52 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .karta-hlava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem .4rem}
 .karta .mala{font-size:.75rem;color:#55627A;line-height:1.3}
 .karta .velke{font-size:1.6rem;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin-top:.25rem}
-.karta .velke.mensi{font-size:1.35rem}
 .karta .pod{font-size:.8125rem;margin-top:.15rem}
 .karta .pod b{color:#177A4F;font-weight:600}
+/* Ověřitelná karta Sklik výzvy u fotky (14. 12. 2026, místo dvou karet s ilustračními daty) */
+.karta-dukaz{display:block;text-decoration:none;color:#14213B}
+.karta-dukaz .mala,.karta-dukaz .velke,.karta-dukaz .pod{display:block}
+.karta-dukaz .velke{font-size:1.2rem;line-height:1.2}
+.karta-dukaz .pod{line-height:1.45;margin-top:.3rem}
+.karta-dukaz .zdroj-odkaz{display:inline-block;margin-top:.5rem;font-size:.8rem;font-weight:600;color:var(--logo-ctverec);text-decoration:underline;text-underline-offset:.18em}
+.karta-dukaz:hover .zdroj-odkaz{text-decoration-thickness:2px}
 .pill-mala{font-size:.68rem;font-weight:600;padding:.05rem .45rem;border-radius:999px;background:var(--signal);color:var(--na-signalu);white-space:nowrap}
 .pill-mala.ok{background:#E3F5EC;color:#1F6B47}
-.mini{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:.55rem;transform-origin:bottom}
-.mini i{flex:1;height:calc(var(--h) * 1%);min-height:2px;background:#B7C2D3;border-radius:1px}
-.mini i.a{background:#2B57EC}
-.mini i.m{background:var(--signal)}
-.karta .popis{display:flex;justify-content:space-between;gap:.5rem;font-size:.72rem;color:#55627A;margin-top:.3rem}
-.karta .popis b{color:#14213B;font-weight:600}
 @media (max-width:959px){
-  .vizual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;max-width:520px}
+  .vizual{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;max-width:520px}
   .portret{grid-column:1/-1;aspect-ratio:4/3.6}
   .portret img{object-position:50% 18%}
-  .karta{position:relative;margin-top:-3.25rem;z-index:1;padding:.7rem .75rem}
-  .karta .velke{font-size:1.3rem}
-  .karta .velke.mensi{font-size:1.15rem}
+  .karta{position:relative;margin:-3.25rem .75rem 0;z-index:1;padding:.7rem .75rem}
+  .karta-dukaz .velke{font-size:1.15rem}
 }
 @media (min-width:960px){
   .uvod{padding-block:3.5rem 3rem}
   .uvod-mriz{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3rem;align-items:center}
   .vizual{padding-bottom:2.25rem}
-  .karta-kpi{top:47%;right:-1.75rem;width:250px}
-  .karta-b2b{left:-2.25rem;bottom:0;width:250px}
+  .karta-dukaz{left:-2.5rem;bottom:0;width:300px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .karta-kpi{animation:vjezd .7s cubic-bezier(.2,.8,.2,1) .25s both}
-  .karta-b2b{animation:vjezd .7s cubic-bezier(.2,.8,.2,1) .45s both}
-  .mini{animation:rust .9s cubic-bezier(.2,.8,.2,1) .6s both}
+  .karta-dukaz{animation:vjezd .7s cubic-bezier(.2,.8,.2,1) .25s both}
 }
 @keyframes vjezd{from{transform:translateY(14px)}to{transform:none}}
-@keyframes rust{from{transform:scaleY(.25)}to{transform:none}}
 
-.fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--noc-cara);border-radius:14px;overflow:hidden;margin-top:2.5rem}
-.fakta>div{background:var(--noc);padding:1rem 1rem 1.1rem;display:grid;gap:.2rem;align-content:start}
-.fakta dt{order:2;font-size:.85rem;color:var(--na-noci-2);line-height:1.35}
-.fakta dd{order:1;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);font-weight:650;line-height:1.05;letter-spacing:-.02em;color:var(--bila)}
-@media (min-width:760px){.fakta{grid-template-columns:repeat(4,minmax(0,1fr))}.fakta>div{padding:1.2rem 1.3rem 1.3rem}}
+.fakta-radek{margin-top:1.5rem;font-size:.92rem;line-height:1.5;color:var(--na-noci-2);max-width:31.21em}
+.fakta-radek b{color:var(--na-noci);font-weight:600}
+.nz{white-space:nowrap}
+/* Rozcestník Co řešíte? pod úvodem (14. 12. 2026) */
+.rozcestnik{margin-top:2.25rem;display:grid;gap:.85rem}
+.rozcestnik h2{font-size:1.35rem;font-weight:640;line-height:1.2;color:var(--bila);letter-spacing:-.01em}
+.rozcestnik-volby{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.rozcestnik-volby a{display:grid;gap:.2rem;min-height:52px;padding:.9rem 1rem;border-radius:12px;background:var(--noc-2);
+  color:var(--na-noci);text-decoration:none;border:1px solid var(--noc-cara);transition:border-color .15s ease-out}
+.rozcestnik-volby a:hover{border-color:var(--signal)}
+.rozcestnik-volby a:hover b{text-decoration:underline}
+.rozcestnik-volby b{font-size:1.08rem;font-weight:640;color:var(--bila)}
+.rozcestnik-volby span{font-size:.94rem;line-height:1.4;color:var(--na-noci-2)}
+.rozcestnik-dalsi{font-size:.94rem;color:var(--na-noci-2)}
+.rozcestnik-dalsi a{color:var(--signal);font-weight:600}
+@media (min-width:760px){.rozcestnik-volby{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.rozcestnik{margin-top:3rem}}
 
 /* ── LOGA ZNAČEK PO AGENTURÁCH ───────────────────────────────────────────── */
 .loga{padding-block:1.75rem;border-bottom:1px solid var(--cara)}
@@ -237,7 +277,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ── SLUŽBY A ASISTENT ───────────────────────────────────────────────────── */
 .sluzby-mriz{display:grid;gap:1.25rem}
-@media (min-width:1000px){.sluzby-mriz{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}
 .dotaz{display:grid;gap:1rem}
 .dotaz-otazka{font-weight:620;font-size:1.35rem;line-height:1.25;font-variation-settings:"CRSV" 0,"SHRP" 70}
 .dotaz-volby{display:grid;gap:.5rem}
@@ -245,10 +284,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dotaz-volby a{display:flex;align-items:center;min-height:52px;padding:.75rem .95rem;border-radius:10px;background:var(--noc-2);
   color:var(--na-noci);text-decoration:none;border:1px solid transparent;transition:border-color .15s ease-out}
 .dotaz-volby a:hover{border-color:var(--signal)}
-.typy{display:grid;gap:1rem}
-.typ{display:grid;gap:.45rem;align-content:start}
-.typ ul{padding-left:1.1rem;display:grid;gap:.2rem;font-size:.96rem;margin-top:.1rem}
-.typ .odkaz{font-weight:600;margin-top:.2rem}
 .kanaly,.certy{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin-top:1.25rem}
 .kanaly li,.certy li{font-size:.85rem;padding:.25rem .7rem;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--cara)}
 
@@ -274,13 +309,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lp-hero{background:var(--noc);color:var(--na-noci);padding-block:2.25rem 2.75rem}
 .lp-hero h1{font-size:clamp(2rem,1.2rem + 3.4vw,3.4rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;color:var(--bila);margin-bottom:1rem;overflow-wrap:break-word}
 .lp-hero h1 span{display:block;font-size:.5em;font-weight:450;letter-spacing:-.005em;color:var(--na-noci-2);margin-top:.5em}
-.lead{font-size:1.15rem;line-height:1.55;max-width:46ch}
+.lead{font-size:1.15rem;line-height:1.55;max-width:31.21em}
 .crumbs{font-size:.85rem;color:var(--na-noci-2);margin-bottom:1rem}
 .crumbs a{color:var(--na-noci);text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .crumbs span{margin:0 .4rem;opacity:.6}
 @media (min-width:960px){.lp-hero{padding-block:3.5rem 4rem}}
-.prose{max-width:72ch}
+.prose{max-width:48.85em}
 .prose>*+*{margin-top:1rem}
 .prose h3{margin-top:1.6rem}
 .prose ul,.prose ol{padding-left:1.2rem}
@@ -316,15 +351,15 @@ section>.container>h2{margin-bottom:1.25rem}
 .faq-q::marker{content:""}
 .faq-toggle{flex-shrink:0;font-size:1.4rem;font-weight:400;color:var(--signal);line-height:1;transition:transform .2s ease-out}
 .faq-item[open] .faq-toggle{transform:rotate(45deg)}
-.faq-a{padding:0 0 1.15rem;max-width:70ch;color:var(--text)}
+.faq-a{padding:0 0 1.15rem;max-width:47.5em;color:var(--text)}
 
 /* ── KONTAKT ─────────────────────────────────────────────────────────────── */
 .contact-bg{background:var(--noc);color:var(--na-noci)}
 .contact-bg h2{color:var(--bila)}
 .kontakt-mriz{display:grid;gap:2rem}
 @media (min-width:960px){.kontakt-mriz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}}
-.contact-lead{font-size:1.12rem;line-height:1.55;margin-top:.75rem;max-width:52ch}
-.contact-diag{margin-top:.75rem;max-width:52ch}
+.contact-lead{font-size:1.12rem;line-height:1.55;margin-top:.75rem;max-width:35.28em}
+.contact-diag{margin-top:.75rem;max-width:35.28em}
 .contact-diag a,.contact-lead a{color:var(--signal);font-weight:600}
 .contact-rows{display:grid;gap:.5rem;margin-top:1.25rem}
 .contact-rows span{font-size:.85rem;color:var(--na-noci-2)}
@@ -366,7 +401,7 @@ footer a{color:var(--na-noci)}
 .srovnani td{vertical-align:top}
 .srovnani td:first-of-type{color:var(--text-2)}
 .srovnani td:last-of-type{color:var(--text)}
-.ferove{margin-top:1.25rem;max-width:72ch;color:var(--text-2)}
+.ferove{margin-top:1.25rem;max-width:48.85em;color:var(--text-2)}
 .ferove b{color:var(--text);font-weight:600}
 @media (max-width:759px){
   .srovnani thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -385,4 +420,28 @@ footer a{color:var(--na-noci)}
   .srovnani td{width:39%}
   .srovnani thead th:last-child{color:var(--signal)}
   .srovnani td:last-of-type{background:var(--zvyrazneni)}
+}
+
+/* ── OVĚŘITELNÉ VÝSLEDKY (14. 12. 2026) ─────────────────────────────────── */
+.overene-mriz{display:grid;gap:1.25rem}
+@media (min-width:900px){.overene-mriz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.overeny{display:grid;gap:.2rem;align-content:start}
+.overeny .vysledek{font-size:clamp(1.45rem,1.1rem + 1.2vw,1.95rem)}
+.overeny .zdroj{margin-top:1.1rem;font-weight:600}
+
+/* ── B2B: CESTA POPTÁVKY ZPÁTKY DO REKLAMY (schéma na /ppc-pro-b2b/, 14. 12. 2026) ── */
+.tok{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}
+.tok li{position:relative;display:grid;align-content:start;gap:.3rem;background:var(--noc);color:var(--na-noci);
+  border:1px solid var(--noc-cara);border-radius:var(--radius);padding:1rem 1.1rem 1.15rem}
+.tok b{color:var(--bila);font-size:1.05rem;font-weight:640}
+.tok li>span:last-child{color:var(--na-noci-2);font-size:.95rem;line-height:1.45}
+.tok-krok{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--signal);
+  color:var(--na-signalu);font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.tok li:not(:last-child)::after{content:"";position:absolute;left:1.5rem;bottom:-1rem;width:2px;height:1rem;background:var(--signal)}
+.tok-smycka{display:flex;gap:.75rem;align-items:flex-start;margin-top:1rem;padding:.9rem 1.1rem;border-radius:var(--radius);
+  border:1px dashed var(--signal);color:var(--text)}
+.tok-smycka svg{width:22px;height:22px;flex:none;fill:var(--signal);margin-top:.1rem}
+@media (min-width:900px){
+  .tok{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+  .tok li:not(:last-child)::after{left:auto;right:-1.5rem;top:2.05rem;bottom:auto;width:1.5rem;height:2px}
 }

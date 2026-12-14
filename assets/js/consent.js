@@ -11,12 +11,12 @@
     wrap.innerHTML = `
 <!-- COOKIE CONSENT BANNER -->
 <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieDesc">
-  <div class="cookie-banner-title" id="cookieTitle">Tento web používá cookies</div>
-  <p id="cookieDesc">Nezbytné cookies zajišťují chod webu. Analytické cookies (Google Analytics, Microsoft Clarity) mi pomáhají pochopit, jak web používáte, a zlepšovat jej. Více informací v <a href="/zasady-ochrany-osobnich-udaju.html">zásadách ochrany osobních údajů</a>.</p>
+  <div class="cookie-banner-title" id="cookieTitle">Cookies</div>
+  <p id="cookieDesc">Analytické cookies (Google Analytics, Microsoft Clarity) použiji jen s vaším souhlasem. <a href="/zasady-ochrany-osobnich-udaju.html">Zásady ochrany osobních údajů</a></p>
   <div class="cookie-buttons">
-    <button type="button" class="cookie-btn cookie-btn-reject" onclick="cookieConsent.rejectAll()">Odmítnout vše</button>
-    <button type="button" class="cookie-btn cookie-btn-settings" onclick="cookieConsent.openSettings()">Upravit nastavení</button>
-    <button type="button" class="cookie-btn cookie-btn-accept" onclick="cookieConsent.acceptAll()">Přijmout vše</button>
+    <button type="button" class="cookie-btn cookie-btn-reject" onclick="cookieConsent.rejectAll()">Odmítnout</button>
+    <button type="button" class="cookie-btn cookie-btn-settings" onclick="cookieConsent.openSettings()">Nastavení</button>
+    <button type="button" class="cookie-btn cookie-btn-accept" onclick="cookieConsent.acceptAll()">Přijmout</button>
   </div>
 </div>
 

@@ -3,8 +3,8 @@
 Obsah podstránek. Zdroj pravdy pro tools/build_pages.py.
 
 Pravidla, která tu platí:
-  - Čísla musí sedět s homepage: 250 mil. Kč proinvestováno, průměrný ROAS 4,3,
-    6+ let v oboru, vítěz Sklik výzvy Black Friday 2025. Nikde jinou hodnotu.
+  - Čísla musí sedět s homepage: 300 mil. Kč proinvestováno, 6+ let v oboru, vítězná strategie
+    týmu ROIMARK ve Sklik výzvě Black Friday 2025. ROAS 4,3 se od 14. 12. 2026 nepoužívá (Pavel schválil).
   - Žádné ceny. Cenu určuje konzultace, tak je to i ve FAQ.
   - Každá stránka odkazuje na 3 další (pole `related`), aby prolinkování
     mířilo na konkrétní stránky, ne jen na homepage.
@@ -24,7 +24,7 @@ from build_charts import CHARTS, N  # noqa: E402  grafy a čísla pro /jak-vyhod
 SITE = {
     "base": "https://www.pavelvognarek.cz",
     "modified": "2026-11-26",
-    "home_modified": "2026-11-28",
+    "home_modified": "2026-12-14",
     "privacy_modified": "2026-11-21",
 }
 
@@ -42,6 +42,42 @@ def shot(desktop, dw, dh, alt, caption, mobile=None, mw=0, mh=0):
         f'</picture><figcaption>{caption} <span class="shot-tag">Ukázková data</span></figcaption></figure>'
     )
 
+# Ověřené výsledky z veřejných zdrojů (Biju na blogu Seznamu, Doppler ve Sklik Akademii). Schválil Pavel 14. 12. 2026.
+# Jeden zdroj pro homepage (build_pages.py ho píše mezi markery OVERENE) i pro /ppc-pro-eshopy/.
+OVERENE_HTML = """
+  <section id="overene" aria-labelledby="h-overene">
+    <div class="container">
+      <div class="hlava">
+        <h2 id="h-overene">Výsledky, které si můžete ověřit</h2>
+        <p class="odpoved">O dvou kampaních, na kterých jsem pracoval jako konzultant agentury ROIMARK, psal Seznam. Čísla jsou převzatá z veřejných článků a u každého je odkaz na zdroj.</p>
+      </div>
+      <div class="overene-mriz">
+        <article class="panel overeny" aria-labelledby="h-biju">
+          <p class="pripad-nazev">Biju.cz, šperky a móda, Black Friday 2025</p>
+          <h3 class="vysledek" id="h-biju">+230&nbsp;% konverzí z&nbsp;počítačů proti loňsku</h3>
+          <ul class="pribeh">
+            <li><b>Výchozí stav</b><span>E-shop vstupoval do Black Friday s&nbsp;meziročním poklesem objednávek.</span></li>
+            <li><b>Co jsme udělali</b><span>Kampaně ve Skliku rozdělené na šperky a módu, hlavní váha na dynamickém retargetingu a interscrolleru, během akce denní optimalizace.</span></li>
+            <li><b>Výsledek</b><span>Pokles se podle Seznamu dohnal, konverze z&nbsp;mobilů stouply o&nbsp;97&nbsp;%. Strategie vyhrála Sklik výzvu Nejlepší Black Friday strategie 2025.</span></li>
+          </ul>
+          <p class="zdroj"><a href="https://blog.seznam.cz/2025/12/sklik-vyzva-nejlepsi-black-friday-strategie-ma-viteze/" target="_blank" rel="noopener">Blog Seznamu, 18. 12. 2025</a></p>
+        </article>
+        <article class="panel overeny" aria-labelledby="h-doppler">
+          <p class="pripad-nazev">Doppler, jarní kampaň 2025</p>
+          <h3 class="vysledek" id="h-doppler">+400&nbsp;% obratu z&nbsp;obsahové sítě Skliku</h3>
+          <ul class="pribeh">
+            <li><b>Co se dělo</b><span>Jarní kampaň ve dvou čtrnáctidenních vlnách v&nbsp;dubnu a květnu. Investice do obsahové sítě Skliku vzrostly o&nbsp;360&nbsp;%.</span></li>
+            <li><b>Výsledek</b><span>Obrat z&nbsp;obsahové sítě +400&nbsp;%, z&nbsp;dynamického retargetingu +388&nbsp;%. Hledanost značky na Seznamu vzrostla o&nbsp;117&nbsp;%.</span></li>
+            <li><b>Období</b><span>1. 4. až 31. 5. 2025 proti stejnému období 2024.</span></li>
+          </ul>
+          <p class="zdroj"><a href="https://www.sklikakademie.cz/cs/pripadove-studie/detail/~/17/" target="_blank" rel="noopener">Sklik Akademie, případová studie</a></p>
+        </article>
+      </div>
+      <p class="pata">Agenturní práce v&nbsp;týmu ROIMARK. Výsledky přímých klientů zveřejním, až k&nbsp;tomu dají souhlas.</p>
+    </div>
+  </section>
+"""
+
 NAV = [
     {"slug": "sprava-google-ads", "href": "/sprava-google-ads/", "label": "Google Ads"},
     {"slug": "sprava-meta-ads", "href": "/sprava-meta-ads/", "label": "Meta Ads"},
@@ -56,12 +92,12 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "sprava-google-ads",
-        "modified": "2026-11-28",
+        "modified": "2026-12-14",
         "nav_label": "Správa Google Ads",
         "teaser": "Search, Shopping a Performance Max pro e-shopy a B2B",
         "crumb": "Správa Google Ads",
         "title": "Správa Google Ads pro e-shopy a B2B | Pavel Vognárek",
-        "description": "Kompletní správa Google Ads: Search, Shopping, Performance Max, měření v GA4 a produktový feed. 250 mil. Kč v kampaních, průměrný ROAS 4,3. Česko i Slovensko.",
+        "description": "Kompletní správa Google Ads: Search, Shopping, Performance Max, měření v GA4 a produktový feed. 300 mil. Kč v kampaních. Česko i Slovensko.",
         "service_name": "Správa Google Ads",
         "service_type": "Správa PPC kampaní v Google Ads",
         "area": ["Česká republika", "Slovensko"],
@@ -156,10 +192,10 @@ PAGES = [
                 "h2": "Čím se to dá doložit",
                 "class": "bg-light",
                 "html": """
-<p>Přes <strong>250 milionů Kč</strong> proinvestovaných v reklamních kampaních a <strong>průměrný ROAS 4,3</strong> napříč spravovanými účty. Zkušenosti sbírám od menších e-shopů s rozpočty v desítkách tisíc měsíčně po účty s rozpočty v milionech, jako Doppler, Biju.cz, Lomax nebo Fitmin.</p>
+<p>Přes <strong>300 milionů Kč</strong> proinvestovaných v reklamních kampaních. Zkušenosti sbírám od menších e-shopů s rozpočty v desítkách tisíc měsíčně po účty s rozpočty v milionech, jako Doppler, Biju.cz, Lomax nebo Fitmin.</p>
 <p>Dvě věci si můžete ověřit u zdroje, ne jen na mém webu:</p>
 <ul>
-  <li><a href="https://blog.seznam.cz/2025/12/sklik-vyzva-nejlepsi-black-friday-strategie-ma-viteze/" target="_blank" rel="noopener">Vítězství ve Sklik výzvě za nejlepší Black Friday strategii 2025</a> na blogu Seznamu.</li>
+  <li><a href="https://blog.seznam.cz/2025/12/sklik-vyzva-nejlepsi-black-friday-strategie-ma-viteze/" target="_blank" rel="noopener">Vítězná strategie týmu ROIMARK ve Sklik výzvě za nejlepší Black Friday strategii 2025</a> na blogu Seznamu.</li>
   <li><a href="https://www.sklikakademie.cz/cs/pripadove-studie/detail/~/17/" target="_blank" rel="noopener">Případová studie Doppler</a> na Sklik Akademii.</li>
 </ul>
 <p>Praxi mám z brněnských agentur ROIMARK a In Creative i z přímé spolupráce s klienty. Podrobnosti o značkách najdete <a href="/#reference">v referencích na úvodní stránce</a>.</p>
@@ -266,24 +302,55 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "ppc-pro-eshopy",
+        "modified": "2026-12-14",
         "nav_label": "PPC pro e-shopy",
         "teaser": "Feedy, srovnávače a propojení kanálů",
         "crumb": "PPC pro e-shopy",
         "title": "PPC pro e-shopy: feedy, srovnávače a ROAS | Pavel Vognárek",
-        "description": "PPC pro e-shopy: produktové feedy, Google Shopping, Heureka, Zboží.cz, katalog v Metě a optimalizace na marži místo na obrat. 250 mil. Kč v kampaních, ROAS 4,3.",
+        "description": "PPC pro e-shopy: produktové feedy, Google Shopping, Heureka, Zboží.cz, katalog v Metě a optimalizace na marži místo na obrat. 300 mil. Kč v kampaních.",
         "service_name": "PPC pro e-shopy a správa produktových feedů",
         "service_type": "Výkonnostní marketing pro e-shopy",
         "area": ["Česká republika", "Slovensko"],
         "h1": "PPC pro e-shopy<br><span>od feedu po propojení kanálů</span>",
-        "lead": "U e-shopu se výsledek často láme spíš na kvalitě produktového feedu než na nastavení kampaně. Řeším proto obojí: Google Merchant Center, Heureku, Zboží.cz, Favi, Biano a katalog v Metě zároveň s kampaněmi v Google Ads, Skliku a Metě, aby všechny kanály jely z jednoho čistého zdroje dat.",
+        "lead": "U e-shopu hlídám, kolik vám po reklamě, zboží a dopravě zůstane, ne jen obrat. Proto řeším kampaně v Google Ads, Skliku a Metě společně s produktovým feedem pro Google, Heureku, Zboží.cz, Favi, Biano a katalog v Metě, aby všechny kanály jely z jednoho čistého zdroje dat.",
         "faq_title": "Časté otázky k PPC pro e-shopy",
         "cta_title": "Podíváme se na váš feed a účty",
         "cta_text": "Napište mi, na jaké platformě e-shop běží a kde vám to nesedí. Úvodní konzultace trvá asi 30 minut a je zdarma.",
         "form_placeholder": "Napište mi, na jaké platformě e-shop běží, kolik má produktů a co potřebujete řešit...",
         "related": ["sprava-google-ads", "sprava-meta-ads", "ppc-audit"],
+        "css": ["/assets/css/charts.css"],
+        "js": ["/assets/js/charts.js"],
         "sections": [
+            # Ověřené výsledky hned pod úvodem, oba jsou e-shopy (bod 12 návrhu 14. 12. 2026).
+            {"raw": OVERENE_HTML},
+            {
+                "h2": "Optimalizace na marži, ne na obrat",
+                "class": "bg-light",
+                "html": """
+<p class="odpoved">Roste vám obrat, ale na účtu to není vidět? Kampaně řídím podle toho, kolik vám po odečtení zboží a reklamy zůstane, ne podle obratu v&nbsp;Google Ads.</p>
+<p>ROAS bez znalosti marže je hezké číslo do reportu. Dva produkty se stejným ROAS mohou mít úplně jiný přínos: u jednoho zůstane po odečtení nákupní ceny, dopravy a vratek slušný zisk, u druhého nezůstane nic.</p>
+<p>Proto se v prvním kroku ptám na věci, které se v běžné správě kampaní neřeší:</p>
+<ul>
+  <li>Jakou marži má která kategorie a které produkty jsou reálně ztrátové po dopravě.</li>
+  <li>Jaká je míra vratek. U módy dokáže vratkovost obrátit pořadí nejvýnosnějších kampaní.</li>
+  <li>Jaká je hodnota opakovaného nákupu. U spotřebního zboží se vyplatí platit za prvního zákazníka víc, než dovolí jednorázový ROAS.</li>
+</ul>
+<p>Z toho pak vzniká rozdělení produktů v Shopping a Performance Max kampaních, protože právě tam se rozhoduje, kam poteče většina rozpočtu.</p>
+""",
+            },
+            {
+                # Body 10 a 12 návrhu 14. 12. 2026: grafy, které odešly z homepage. Ilustrační data.
+                "h2": "Jak poznáte, že kampaně opravdu vydělávají",
+                "id": "h-eshop-vyhodnoceni",
+                "odpoved": "Výsledek nečtu z&nbsp;Google Ads ani z&nbsp;Mety, ale z&nbsp;objednávek v&nbsp;e-shopu. Sleduji PNO z&nbsp;tržeb bez DPH a&nbsp;bez dopravy a u akce porovnávám dny před ní, během ní a po ní. Ukázky jsou ilustrační, čísla klientů nezveřejňuji.",
+                "wide": f"""
+<div class="pripady">{CHARTS['a_case']}{CHARTS['tri']}</div>
+      <p class="dal-odkaz"><a href="/jak-vyhodnocuji/">Další ukázky: sezónní e-shop a den a hodina objednávek</a></p>
+""",
+            },
             {
                 "h2": "Feed je základ, kampaň je až druhá",
+                "class": "bg-light",
                 "html": """
 <p>Produktový feed rozhoduje o tom, na jaké dotazy se produkt vůbec ukáže. Můžete mít perfektně nastavenou Shopping kampaň, ale pokud má produkt název podle interního kódu a chybí mu velikost nebo značka, do relevantních aukcí se prostě nedostane.</p>
 <h3>Co ve feedu řeším</h3>
@@ -305,20 +372,6 @@ PAGES = [
 """,
             },
             {
-                "h2": "Optimalizace na marži, ne na obrat",
-                "class": "bg-light",
-                "html": """
-<p>ROAS bez znalosti marže je hezké číslo do reportu. Dva produkty se stejným ROAS mohou mít úplně jiný přínos: u jednoho zůstane po odečtení nákupní ceny, dopravy a vratek slušný zisk, u druhého nezůstane nic.</p>
-<p>Proto se v prvním kroku ptám na věci, které se v běžné správě kampaní neřeší:</p>
-<ul>
-  <li>Jakou marži má která kategorie a které produkty jsou reálně ztrátové po dopravě.</li>
-  <li>Jaká je míra vratek. U módy dokáže vratkovost obrátit pořadí nejvýnosnějších kampaní.</li>
-  <li>Jaká je hodnota opakovaného nákupu. U spotřebního zboží se vyplatí platit za prvního zákazníka víc, než dovolí jednorázový ROAS.</li>
-</ul>
-<p>Z toho pak vzniká rozdělení produktů v Shopping a Performance Max kampaních, protože právě tam se rozhoduje, kam poteče většina rozpočtu.</p>
-""",
-            },
-            {
                 "h2": "Kanály, které u e-shopu dávají smysl",
                 "html": """
 <div class="cards">
@@ -330,7 +383,7 @@ PAGES = [
   <div class="card">
     <div class="card-num">02</div>
     <h3>Sklik</h3>
-    <p>Jiná aukce a jiné publikum než Google. Často se vyplatí i tam, kde je Google už nasycený. Vítěz Sklik výzvy Black Friday 2025.</p>
+    <p>Jiná aukce a jiné publikum než Google. Často se vyplatí i tam, kde je Google už nasycený. Vítězná strategie týmu ROIMARK ve Sklik výzvě Black Friday 2025.</p>
   </div>
   <div class="card">
     <div class="card-num">03</div>
@@ -363,6 +416,7 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "ppc-pro-b2b",
+        "modified": "2026-12-14",
         "nav_label": "PPC pro B2B",
         "teaser": "Poptávky z Google Ads a LinkedIn Ads, měření až do CRM",
         "crumb": "PPC pro B2B",
@@ -390,6 +444,16 @@ PAGES = [
   <li><strong>Stav poptávky zpátky do reklamy.</strong> Kvalifikované poptávky a uzavřené zakázky se z CRM nebo z tabulky posílají zpátky do Google Ads a Mety. Algoritmus pak hledá podobné firmy, ne podobné formuláře.</li>
   <li><strong>Hodnota zakázky a délka cyklu.</strong> U B2B se obchod uzavírá týdny i měsíce. Vyhodnocuji proto na delším okně a s hodnotou zakázky, ne podle toho, co se stalo včera.</li>
 </ul>
+""",
+                # Schéma cesty poptávky zpátky do reklamy (bod 13 návrhu 14. 12. 2026).
+                "wide": """
+<ol class="tok" aria-label="Jak se poptávka vrací do reklamy">
+        <li><span class="tok-krok" aria-hidden="true">1</span><b>Reklama</b><span>Google Ads, LinkedIn Ads a Meta přivedou firmu na web.</span></li>
+        <li><span class="tok-krok" aria-hidden="true">2</span><b>Formulář na webu</b><span>Obchodní poptávky zvlášť, přihlášky do náboru zvlášť.</span></li>
+        <li><span class="tok-krok" aria-hidden="true">3</span><b>CRM nebo tabulka</b><span>Obchod označí, co je kvalifikovaná poptávka a co skončilo zakázkou.</span></li>
+        <li><span class="tok-krok" aria-hidden="true">4</span><b>Zpátky do reklamy</b><span>Kvalifikované poptávky a zakázky jdou do Google Ads a Mety jako konverze.</span></li>
+      </ol>
+      <p class="tok-smycka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A6 6 0 1 0 18 12h2a8 8 0 0 1-16 0z"/></svg><span>Algoritmus se pak učí na firmách, ze kterých jsou zakázky, a hledá podobné firmy, ne podobné formuláře.</span></p>
 """,
             },
             {
@@ -435,6 +499,10 @@ PAGES = [
       "Ukázka B2B dashboardu: náklady, prokliky, konverze a cena za konverzi a pod tím odeslané poptávky a náborové přihlášky zvlášť",
       "Náklady, prokliky a cena za konverzi z reklamy a pod tím poptávky z formulářů na webu. Náborové přihlášky jsou vedené zvlášť a do poptávek se nepočítají.",
       "dashboard-b2b-mobil-kpi.webp", 720, 945)}
+{shot("dashboard-b2b-desktop-konverzni-akce.webp", 1200, 878,
+      "Ukázka tabulky konverzních akcí: hlavní konverze, náborové přihlášky zvlášť a sekundární akce včetně kvalifikovaných poptávek importovaných z CRM",
+      "Konverzní akce rozdělené na hlavní, náborové a sekundární. Kvalifikované poptávky z CRM se vrací zpátky do reklamy jako samostatná akce.",
+      "dashboard-b2b-mobil-konverzni-akce.webp", 720, 1604)}
 """,
             },
         ],
@@ -573,7 +641,7 @@ PAGES = [
     # ══════════════════════════════════════════════════════════════════════
     {
         "slug": "ppc-specialista-brno",
-        "modified": "2026-11-28",
+        "modified": "2026-12-14",
         "nav_label": "PPC specialista Brno",
         "teaser": "Osobní spolupráce v Brně a okolí",
         "crumb": "PPC specialista Brno",
@@ -600,7 +668,7 @@ PAGES = [
   <li><strong><a href="/ppc-pro-eshopy/">Produktové feedy a srovnávače</a>:</strong> Merchant Center, Heureka, Zboží.cz, Favi, Biano.</li>
   <li><strong><a href="/ppc-audit/">Audit PPC</a>:</strong> nezávislý pohled na účet, měření a feed, včetně situace, kdy zvažujete změnu agentury.</li>
 </ul>
-<p>Přes 250 milionů Kč proinvestovaných v kampaních a průměrný ROAS 4,3 napříč spravovanými účty. Vítěz Sklik výzvy za nejlepší Black Friday strategii 2025.</p>
+<p>Přes 300 milionů Kč proinvestovaných v kampaních. Vítězná strategie týmu ROIMARK ve Sklik výzvě za nejlepší Black Friday strategii 2025.</p>
 """,
             },
             {

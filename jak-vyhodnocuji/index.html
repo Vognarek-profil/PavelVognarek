@@ -201,7 +201,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/site.css?v=e9c07cc3"/>
+  <link rel="stylesheet" href="/assets/css/site.css?v=554d5018"/>
   <link rel="stylesheet" href="/assets/css/charts.css?v=59ba1e41"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@300..800,0..1,0..100&display=swap" media="print" onload="this.media='all';this.onload=null"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&text=PV&display=swap" media="print" onload="this.media='all';this.onload=null"/>
@@ -237,6 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/jak-vyhodnocuji/" class="active">Vyhodnocení</a>
     </div>
     <a class="nav-tel" href="tel:+420608633916">608 633 916</a>
+    <a class="nav-volat" href="tel:+420608633916" aria-label="Zavolat na 608 633 916"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
     <a href="#kontakt" class="nav-cta">Domluvit konzultaci</a>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Otevřít menu">
       <span></span><span></span><span></span>
@@ -484,6 +485,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           status.innerHTML = '<span class="ok">Zpráva odeslána. Ozvu se vám co nejdříve.</span>';
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'form_submit', form_id: 'contactForm', form_location: window.location.pathname });
+          window.dataLayer.push({ event: 'generate_lead', form_id: 'contactForm', form_location: window.location.pathname });
           form.reset();
         } else { throw new Error(json.error || 'Chyba serveru'); }
       } catch (err) {
@@ -493,10 +495,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   </script>
   <script src="/assets/js/charts.js?v=e69aab5b" defer></script>
-  <link rel="stylesheet" href="/assets/css/consent.css?v=d6b6d5c8"/>
-  <link rel="stylesheet" href="/assets/css/asistent.css?v=b157efe6" media="print" onload="this.media='all';this.onload=null"/>
-  <script src="/assets/js/consent.js?v=88b54217" defer></script>
-  <script src="/assets/js/diagnostika-data.js?v=11be644d" defer></script>
-  <script src="/assets/js/asistent.js?v=19436292" defer></script>
+  <link rel="stylesheet" href="/assets/css/consent.css?v=cbe9de0e"/>
+  <link rel="stylesheet" href="/assets/css/asistent.css?v=b3f78235" media="print" onload="this.media='all';this.onload=null"/>
+  <script src="/assets/js/consent.js?v=fb4ad6bf" defer></script>
+  <script src="/assets/js/diagnostika-data.js?v=c545156f" defer></script>
+  <script src="/assets/js/asistent.js?v=b43a68a8" defer></script>
 </body>
 </html>

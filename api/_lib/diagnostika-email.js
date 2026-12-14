@@ -14,6 +14,14 @@ const OTAZKY_NA_KONZULTACI = {
     'Jak se dnes měří konverze: GA4, Consent Mode, přenos objednávek nebo poptávek do reklamy?',
     'Sedí konverze v reklamních systémech se skutečnými objednávkami nebo poptávkami?',
   ],
+  p_marze: [
+    'Jaká je marže po kategoriích a kolik stojí doprava a vratky?',
+    'Které kampaně nebo produkty nesou obrat, ale po odečtení nákladů nevydělávají?',
+  ],
+  p_obchod: [
+    'Kolik poptávek měsíčně chodí a kolik z nich obchod označí jako kvalifikované?',
+    'Proč poptávky nekončí zakázkou: špatný typ firmy, malá zakázka, nebo pomalá reakce obchodu?',
+  ],
   p_kanal_bez_mety: ['Kolik obratu jde z Googlu? Zkoušeli už Metu a s jakým výsledkem?'],
   p_kanal_bez_googlu: ['Kolik obratu jde z Mety? Běží vůbec vyhledávání na brand a produkty?'],
   p_kanal: ['Jaký podíl obratu dělá nejsilnější kanál a co se stane, když zakolísá?'],

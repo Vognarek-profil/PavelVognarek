@@ -624,10 +624,10 @@ def uvod_karta():
     )
 
 
-def homepage_block():
-    """Sekce Výsledky na homepage: E-shop A, B2B ukázka a E-shop B jako případovky."""
+def a_case():
+    """Ukázka E-shopu A s grafem akce. Homepage (sekce Výsledky) a od 14. 12. 2026 i /ppc-pro-eshopy/."""
     nad = "nad cílem" if A["srovnani"]["pno"] > A["cil_pno"] else "pod cílem"
-    a_case = (
+    return (
         '<article class="konzole" aria-labelledby="h-pripad-a"><div class="pripad-mriz"><div>'
         f'<div class="pripad-hlava"><span class="pripad-nazev">E-shop A, {SHOW_MONTH} {SHOW_YEAR}</span><span class="stitek">Ilustrační data</span></div>'
         f'<h3 class="vysledek" id="h-pripad-a">{N["a_orders"]} objednávek při PNO {N["a_pno"]}</h3>'
@@ -639,6 +639,11 @@ def homepage_block():
         f'<div class="viz-root">{chart_a(full=False)}</div></div>'
         f'<p class="pata">{escape(FOOT)}</p></article>'
     )
+
+
+def homepage_block():
+    """Sekce Výsledky na homepage: jen E-shop A. B2B ukázka a E-shop B jsou na /jak-vyhodnocuji/
+    (bod 10 návrhu 14. 12. 2026, homepage kratší). Proměnné b2b_case a b_case zůstávají pro případné použití."""
     b2b_case = (
         '<article class="panel" aria-labelledby="h-pripad-c"><div class="pripad-mriz"><div>'
         '<div class="pripad-hlava"><span class="pripad-nazev">B2B firma</span><span class="stitek">Ilustrační data</span></div>'
@@ -676,8 +681,8 @@ def homepage_block():
         'objednávkách z e-shopu, poptávkách z webu a jejich stavu v CRM. U e-shopu sleduji PNO z tržeb bez DPH a bez dopravy, '
         'u B2B cenu za kvalifikovanou poptávku. Ukázky níž jsou ilustrační, čísla klientů nezveřejňuji.</p>\n'
         '      </div>\n'
-        f'      <div class="pripady">{a_case}{b2b_case}{b_case}</div>\n'
-        '      <p class="dal-odkaz"><a href="/jak-vyhodnocuji/">Jak přesně vyhodnocuji, s heatmapou a dalšími grafy</a></p>\n'
+        f'      <div class="pripady">{a_case()}</div>\n'
+        '      <p class="dal-odkaz"><a href="/jak-vyhodnocuji/">Další ukázky: B2B firma, sezónní e-shop a den a hodina objednávek</a></p>\n'
         f"      {H_END}"
     )
 
@@ -749,19 +754,11 @@ def tri_graf():
     )
 
 
-def rozdil_block():
-    rows ="".join(
-        f'<tr><th scope="row">{escape(t)}</th><td data-l="Běžná praxe">{escape(a)}</td><td data-l="U mě">{escape(b)}</td></tr>'
-        for t, a, b in SROVNANI)
+def tri_case():
+    """Ilustrační graf Tři systémy, tři čísla. Od 14. 12. 2026 není na homepage (bod 10 návrhu),
+    vkládá se na podstránku přes pages_data.py."""
     return (
-        f"{R_START}\n"
-        '      <div class="hlava">\n'
-        '        <h2 id="h-rozdil">Čím se liší moje správa PPC</h2>\n'
-        '        <p class="odpoved">Hlavně tím, podle čeho se rozhoduje. Výsledek měřím na objednávkách z e-shopu a poptávkách z CRM, '
-        'ne na číslech, která si hlásí reklamní systémy. Mluvíte přímo se mnou, všechny kanály vedu jako jednu strategii '
-        'a účty zůstávají vaše.</p>\n'
-        '      </div>\n'
-        '      <article class="konzole tri" aria-labelledby="h-tri"><div class="pripad-mriz"><div>'
+        '<article class="konzole tri" aria-labelledby="h-tri"><div class="pripad-mriz"><div>'
         '<div class="pripad-hlava"><span class="pripad-nazev">Příklad e-shopu za jeden měsíc</span>'
         '<span class="stitek">Ilustrační data</span></div>'
         '<h3 class="vysledek" id="h-tri">Tři systémy, tři čísla</h3>'
@@ -774,7 +771,27 @@ def rozdil_block():
         'Rozpočet pak jde tam, kde přibývají skutečné objednávky.</span></li>'
         f'</ul></div><div>{tri_graf()}</div></div>'
         '<p class="pata">Ilustrační příklad. Meta počítá nákupy do 7 dnů po kliknutí na reklamu, Google Ads konverze podle '
-        'nastavení účtu, GA4 objednávky, které zaznamenal na webu.</p></article>\n'
+        'nastavení účtu, GA4 objednávky, které zaznamenal na webu.</p></article>'
+    )
+
+
+# Ukázky pro /ppc-pro-eshopy/ (body 10 a 12 návrhu 14. 12. 2026): stejné bloky jako dřív na homepage.
+CHARTS["a_case"] = a_case()
+CHARTS["tri"] = tri_case()
+
+
+def rozdil_block():
+    rows ="".join(
+        f'<tr><th scope="row">{escape(t)}</th><td data-l="Běžná praxe">{escape(a)}</td><td data-l="U mě">{escape(b)}</td></tr>'
+        for t, a, b in SROVNANI)
+    return (
+        f"{R_START}\n"
+        '      <div class="hlava">\n'
+        '        <h2 id="h-rozdil">Čím se liší moje správa PPC</h2>\n'
+        '        <p class="odpoved">Hlavně tím, podle čeho se rozhoduje. Výsledek měřím na objednávkách z e-shopu a poptávkách z CRM, '
+        'ne na číslech, která si hlásí reklamní systémy. Mluvíte přímo se mnou, všechny kanály vedu jako jednu strategii '
+        'a účty zůstávají vaše.</p>\n'
+        '      </div>\n'
         '      <div class="srovnani-obal"><table class="srovnani">'
         '<caption class="sr">Běžná správa PPC a jak pracuji já</caption>'
         '<thead><tr><th scope="col"><span class="sr">Téma</span></th><th scope="col">Běžná praxe</th><th scope="col">U mě</th></tr></thead>'
@@ -795,10 +812,8 @@ def main():
         sys.exit("CHYBA: markery VYHODNOCENI nenalezeny v index.html")
     i, j = s.index(H_START), s.index(H_END) + len(H_END)
     s = s[:i] + homepage_block() + s[j:]
-    if U_START not in s or U_END not in s:
-        sys.exit("CHYBA: markery UVOD-KARTA nenalezeny v index.html")
-    i, j = s.index(U_START), s.index(U_END) + len(U_END)
-    s = s[:i] + uvod_karta() + s[j:]
+    # Blok UVOD-KARTA (ilustrační karta u fotky) nahradila 14. 12. 2026 ověřitelná karta Sklik výzvy
+    # přímo v index.html (bod 4 návrhu podle auditu 2027). uvod_karta() se už nevkládá.
     io.open(HTML, "w", encoding="utf-8", newline="").write(s)
     print(f"OK: homepage blok Jak vyhodnocuji (E-shop A {SHOW_MONTH} {SHOW_YEAR}: "
           f"{N['a_orders']} obj., PNO {N['a_pno']})")

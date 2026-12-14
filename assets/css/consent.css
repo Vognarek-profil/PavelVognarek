@@ -42,7 +42,13 @@
 .cookie-modal-buttons .cookie-btn{flex:1;min-width:140px}
 
 @media (max-width:640px){
-  .cookie-banner{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:20px}
+  .cookie-banner{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px 14px 12px}
+  .cookie-banner-title{font-size:15px;margin-bottom:2px}
+  .cookie-banner p{font-size:13.5px;line-height:1.45;margin-bottom:10px}
+  /* odkaz na vlastním řádku: slova se pak při výměně písma nepřelévají mezi řádky (CLS) */
+  .cookie-banner p a{display:block;width:max-content;max-width:100%}
+  .cookie-banner .cookie-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .cookie-banner .cookie-btn{min-width:0;min-height:44px;padding:10px 6px}
   .cookie-buttons{justify-content:stretch}
   .cookie-btn{flex:1;min-width:calc(50% - 5px)}
   .cookie-modal-content{padding:26px 22px}

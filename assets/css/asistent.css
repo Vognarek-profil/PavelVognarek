@@ -86,6 +86,16 @@ textarea.pv-as-input{resize:vertical;min-height:84px}
   background:var(--signal);color:var(--na-signalu);font-family:var(--f);font-size:15px;font-weight:650;
   box-shadow:0 12px 30px -10px rgba(0,0,0,0.6);cursor:pointer}
 .pv-as-launch:hover{text-decoration:underline}
+/* 14. 12. 2026: bublina nesmí ležet přes obsah. Na mobilu jen kruh (text zůstává pro čtečky), při čtení
+   (posun dolů) zajede, ve Službách a v Kontaktu se neukáže. Třídy na body nastavuje asistent.js. */
+.pv-as-launch{transition:transform .2s ease-out,opacity .2s ease-out}
+body.pv-as-dolu .pv-as-launch{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+body.pv-as-bez .pv-as-launch{display:none}
+@media (max-width:699px){
+  .pv-as-launch{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
+  .pv-as-launch>span:not(.pv-as-launch-ico){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.pv-as-launch{transition:none}}
 .pv-as-launch-ico{width:22px;height:22px;border-radius:50%;background:var(--na-signalu);position:relative;flex-shrink:0}
 .pv-as-launch-ico::before,.pv-as-launch-ico::after{content:'';position:absolute;background:var(--signal);border-radius:2px}
 .pv-as-launch-ico::before{left:6px;top:7px;width:10px;height:2px;box-shadow:0 4px 0 var(--signal)}

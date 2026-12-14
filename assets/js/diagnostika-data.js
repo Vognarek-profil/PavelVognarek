@@ -25,7 +25,9 @@
       text: 'S čím teď potřebujete pomoct nejvíc?',
       volby: [
         { id: 'nerosteme', text: 'Utrácíme víc, ale nerosteme' },
+        { id: 'marze', text: 'Obrat roste, ale vyděláváme méně' },
         { id: 'mereni', text: 'Nevíme, co nám vlastně funguje' },
+        { id: 'obchod', text: 'Máme poptávky, ale obchod z nich nedělá zakázky' },
         { id: 'jeden_kanal', text: 'Jsme závislí na jednom kanálu' },
         { id: 'brand', text: 'Lidé naši značku neznají' },
         { id: 'agentura', text: 'Agentura řeší jen kampaně, celek nikdo' },
@@ -130,7 +132,7 @@
     },
     sezona: {
       nazev: 'Black Friday a sezónní kampaně', url: '/#sluzby',
-      popis: 'Příprava akce: rozpočty, feed, kreativy a vypnutí po skončení. Strategie, se kterou jsem vyhrál Sklik výzvu Black Friday 2025.',
+      popis: 'Příprava akce: rozpočty, feed, kreativy a vypnutí po skončení. Stejný přístup jako vítězná strategie týmu ROIMARK ve Sklik výzvě Black Friday 2025, na které jsem pracoval.',
       popisSk: 'Příprava akce: rozpočty, feed, kreativy a vypnutí po skončení.'
     },
     lokalni: {
@@ -145,6 +147,8 @@
   var PRAVIDLA = [
     { id: 'p_nerosteme', kdyz: { problem: ['nerosteme'] }, sluzby: ['audit', 'vyhodnoceni'] },
     { id: 'p_mereni', kdyz: { problem: ['mereni'] }, sluzby: ['vyhodnoceni', 'audit'] },
+    { id: 'p_marze', kdyz: { problem: ['marze'] }, sluzby: ['eshop', 'audit'] },
+    { id: 'p_obchod', kdyz: { problem: ['obchod'] }, sluzby: ['b2b', 'vyhodnoceni'] },
     { id: 'p_kanal_bez_mety', kdyz: { problem: ['jeden_kanal'], kanaly: ['google', 'sklik'] }, nema: { kanaly: ['meta'] }, sluzby: ['meta'] },
     { id: 'p_kanal_bez_googlu', kdyz: { problem: ['jeden_kanal'], kanaly: ['meta'] }, nema: { kanaly: ['google'] }, sluzby: ['google'] },
     { id: 'p_kanal', kdyz: { problem: ['jeden_kanal'] }, sluzby: ['google', 'meta'] },

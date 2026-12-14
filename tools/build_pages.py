@@ -17,7 +17,7 @@ import sys
 from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pages_data import PAGES, NAV, SITE  # noqa: E402
+from pages_data import PAGES, NAV, SITE, OVERENE_HTML  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = SITE["base"]
@@ -54,6 +54,8 @@ def shared_block(charts=False):
 HOME = os.path.join(ROOT, "index.html")
 H_SHARED_START = "<!-- SDILENE:START (generovano tools/build_pages.py) -->"
 H_SHARED_END = "<!-- SDILENE:END -->"
+H_OVERENE_START = "<!-- OVERENE:START (generovano tools/build_pages.py z OVERENE_HTML v pages_data.py) -->"
+H_OVERENE_END = "<!-- OVERENE:END -->"
 
 
 def modified(p):
@@ -74,6 +76,11 @@ def update_homepage():
         sys.exit("CHYBA: markery SDILENE nenalezeny v index.html")
     i, j = s.index(H_SHARED_START), s.index(H_SHARED_END) + len(H_SHARED_END)
     s = s[:i] + H_SHARED_START + "\n" + shared_block(charts=True) + "\n  " + H_SHARED_END + s[j:]
+    # Ověřené výsledky: stejný blok jako na /ppc-pro-eshopy/, zdroj je OVERENE_HTML v pages_data.py.
+    if H_OVERENE_START not in s or H_OVERENE_END not in s:
+        sys.exit("CHYBA: markery OVERENE nenalezeny v index.html")
+    i, j = s.index(H_OVERENE_START), s.index(H_OVERENE_END) + len(H_OVERENE_END)
+    s = s[:i] + H_OVERENE_START + "\n" + OVERENE_HTML.strip("\n") + "\n  " + H_OVERENE_END + s[j:]
     s, n = re.subn(r'href="/assets/css/site\.css(\?v=[0-9a-f]{8})?"', f'href="{asset("/assets/css/site.css")}"', s)
     if n != 1:
         sys.exit("CHYBA: v index.html má být právě jeden odkaz na site.css")
@@ -192,6 +199,7 @@ PAGE_JS = """  <script>
           status.innerHTML = '<span class="ok">Zpráva odeslána. Ozvu se vám co nejdříve.</span>';
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'form_submit', form_id: 'contactForm', form_location: window.location.pathname });
+          window.dataLayer.push({ event: 'generate_lead', form_id: 'contactForm', form_location: window.location.pathname });
           form.reset();
         } else { throw new Error(json.error || 'Chyba serveru'); }
       } catch (err) {
@@ -219,6 +227,7 @@ def nav_html(slug):
 {chr(10).join(links)}
     </div>
     <a class="nav-tel" href="tel:+420608633916">608 633 916</a>
+    <a class="nav-volat" href="tel:+420608633916" aria-label="Zavolat na 608 633 916"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
     <a href="#kontakt" class="nav-cta">Domluvit konzultaci</a>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Otevřít menu">
       <span></span><span></span><span></span>
@@ -274,6 +283,29 @@ def jsonld(p, url):
     return "\n".join("  " + ln for ln in body.splitlines())
 
 
+def section_html(sec):
+    """Jedna sekce podstránky. Běžná sekce = h2 a text v úzkém sloupci .prose.
+    Volitelně (od 14. 12. 2026, grafy na PPC pro e-shopy a schéma na PPC pro B2B):
+      raw     hotová sekce celá (sdílený blok, např. Ověřené výsledky z homepage),
+      id      id nadpisu h2 a aria-labelledby sekce,
+      odpoved úvodní odstavec pod h2 (HTML), nadpis a odstavec pak jsou v .hlava jako na homepage,
+      wide    obsah na plnou šířku kontejneru pod textem (grafy, schéma), HTML."""
+    if sec.get("raw"):
+        return sec["raw"].strip("\n")
+    cls = f' class="{sec["class"]}"' if sec.get("class") else ""
+    sid = sec.get("id")
+    h2 = f'<h2 id="{sid}">' if sid else "<h2>"
+    h2 += f'{escape(sec["h2"], quote=False)}</h2>'
+    if sec.get("odpoved"):
+        head = f'      <div class="hlava">\n        {h2}\n        <p class="odpoved">{sec["odpoved"]}</p>\n      </div>\n'
+    else:
+        head = f"      {h2}\n"
+    prose = f'      <div class="prose">{sec["html"]}</div>\n' if sec.get("html", "").strip() else ""
+    wide = f'      {sec["wide"].strip()}\n' if sec.get("wide") else ""
+    lab = f' aria-labelledby="{sid}"' if sid else ""
+    return f'  <section{cls}{lab}>\n    <div class="container">\n{head}{prose}{wide}    </div>\n  </section>'
+
+
 def render(p):
     slug = p["slug"]
     url = f"{BASE}/{slug}/"
@@ -284,15 +316,7 @@ def render(p):
         "        </details>"
         for q, a in p["faq"]
     )
-    sections = "\n".join(
-        f'  <section{" class=" + chr(34) + sec["class"] + chr(34) if sec.get("class") else ""}>\n'
-        '    <div class="container">\n'
-        f'      <h2>{escape(sec["h2"], quote=False)}</h2>\n'
-        f'      <div class="prose">{sec["html"]}</div>\n'
-        "    </div>\n"
-        "  </section>"
-        for sec in p["sections"]
-    )
+    sections = "\n".join(section_html(sec) for sec in p["sections"])
     related = "\n".join(
         f'        <a href="/{r}/">{escape(PAGES_BY_SLUG[r]["nav_label"], quote=False)}'
         f'<span>{escape(PAGES_BY_SLUG[r]["teaser"], quote=False)}</span></a>'
@@ -495,7 +519,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         out = os.path.join(d, "index.html")
         io.open(out, "w", encoding="utf-8", newline="").write(render(p))
-        words = len(" ".join(sec["html"] for sec in p["sections"]).split())
+        words = len(" ".join(sec.get("html", "") for sec in p["sections"]).split())
         print(f"  {p['slug']:26s} -> {p['slug']}/index.html   (~{words} slov v sekcích, {len(p['faq'])} FAQ)")
     update_homepage()
     update_static_css()
